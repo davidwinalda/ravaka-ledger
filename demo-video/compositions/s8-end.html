@@ -1,0 +1,174 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background-color: #2334b8;
+      color: #f6f6ef;
+      font-family: "Montserrat", sans-serif;
+    }
+    #root .s8-grain {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(246, 246, 239, 0.09) 1px, transparent 1.25px);
+      background-size: 6px 6px;
+    }
+    #root #s8-strip {
+      position: absolute;
+      left: 150px;
+      top: 212px;
+      width: 430px;
+      height: 12px;
+      background: #f6f6ef;
+      transform-origin: left center;
+    }
+    #root #s8-word {
+      position: absolute;
+      left: 150px;
+      top: 244px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 35px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      line-height: 1.2;
+      color: #f6f6ef;
+      white-space: nowrap;
+    }
+    #root #s8-h {
+      position: absolute;
+      left: 140px;
+      top: 306px;
+      font-size: 172px;
+      font-weight: 800;
+      line-height: 0.93;
+      letter-spacing: -0.05em;
+      color: #f6f6ef;
+      white-space: nowrap;
+    }
+    #root #s8-sub {
+      position: absolute;
+      left: 150px;
+      top: 664px;
+      font-size: 40px;
+      font-weight: 600;
+      letter-spacing: -0.018em;
+      color: #d9dcef;
+      white-space: nowrap;
+    }
+    #root #s8-cta {
+      position: absolute;
+      left: 150px;
+      top: 752px;
+      height: 78px;
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      padding: 0 32px;
+      background: #f6f6ef;
+      color: #191b16;
+      box-shadow: 9px 9px 0 rgba(12, 18, 70, 0.42);
+      white-space: nowrap;
+    }
+    #root #s8-cta .url {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 36px;
+      font-weight: 600;
+      letter-spacing: 0.005em;
+      line-height: 1;
+    }
+    #root #s8-cta .arrow {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 38px;
+      font-weight: 600;
+      color: #2334b8;
+      line-height: 1;
+    }
+    #root #s8-built {
+      position: absolute;
+      left: 150px;
+      top: 862px;
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: -0.005em;
+      color: #d9dcef;
+      white-space: nowrap;
+    }
+    #root #s8-built b {
+      color: #f6f6ef;
+      font-weight: 700;
+    }
+    #root #s8-rule {
+      position: absolute;
+      left: 150px;
+      top: 636px;
+      width: 1620px;
+      height: 1.5px;
+      background: rgba(246, 246, 239, 0.32);
+      transform-origin: left center;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s8-end" data-width="1920" data-height="1080">
+    <div class="s8-grain"></div>
+
+    <div id="s8-strip"></div>
+    <div id="s8-word">RAVAKA LEDGER</div>
+    <div id="s8-h">It never<br />compacts.</div>
+    <div id="s8-rule"></div>
+    <div id="s8-sub">Memory for an always-on agent. With receipts.</div>
+    <div id="s8-cta">
+      <span class="url">github.com/davidwinalda/ravaka-ledger</span>
+      <span class="arrow">↗</span>
+    </div>
+    <div id="s8-built"><b>Built with @subquadratic Savant</b> · #BuiltWithSavant #contest</div>
+  </div>
+
+  <script>
+    (() => {
+      const raw = gsap.timeline(); // unpaused child; exported wrapper owns pause/seek
+      // Global 1.2x slower pace (69.0 s → 82.8 s cut).
+      raw.timeScale(1 / 1.2);
+
+      // 0.15–0.7: paper strip, then wordmark wipe in.
+      raw.fromTo("#s8-strip", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power4.out" }, 0.15);
+      raw.fromTo(
+        "#s8-word",
+        { clipPath: "inset(0% 100% 0% 0%)" },
+        { clipPath: "inset(0% 0% 0% 0%)", duration: 0.55, ease: "power3.out" },
+        0.4,
+      );
+
+      // 1.1–1.8: the line lands.
+      raw.fromTo(
+        "#s8-h",
+        { clipPath: "inset(0% 0% 100% 0%)", y: 26 },
+        { clipPath: "inset(0% 0% 0% 0%)", y: 0, duration: 0.7, ease: "power4.out" },
+        1.1,
+      );
+      raw.fromTo("#s8-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "power3.out" }, 1.72);
+
+      // 1.9–2.5: subline.
+      raw.fromTo("#s8-sub", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45, ease: "power4.out" }, 1.92);
+
+      // 2.42–2.8: paper CTA bar wipes in.
+      raw.fromTo(
+        "#s8-cta",
+        { clipPath: "inset(0% 100% 0% 0%)" },
+        { clipPath: "inset(0% 0% 0% 0%)", duration: 0.42, ease: "power4.out" },
+        2.42,
+      );
+
+      // 3.2–3.55: builder line.
+      raw.fromTo("#s8-built", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.36, ease: "power4.out" }, 3.2);
+
+      // Export a wrapper timeline: external seeks are given real 82.8 s cut time,
+      // and this wrapper runs the authored tweens through raw's 1/1.2 timeScale.
+      const tl = gsap.timeline({ paused: true });
+      tl.add(raw);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s8-end"] = tl;
+      tl.seek(0);
+    })();
+  </script>
+</template>

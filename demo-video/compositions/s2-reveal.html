@@ -1,0 +1,351 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background-color: #e8e9e2;
+      color: #191b16;
+      font-family: "Montserrat", sans-serif;
+    }
+    #root .s2-grain {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(25, 27, 22, 0.15) 1px, transparent 1.25px);
+      background-size: 6px 6px;
+    }
+    #root .s2-grain.inv {
+      background-image: radial-gradient(rgba(246, 246, 239, 0.1) 1px, transparent 1.25px);
+    }
+    #root #s2-blue {
+      position: absolute;
+      inset: 0;
+      background-color: #2334b8;
+      z-index: 2;
+    }
+    #root #s2-sheet {
+      position: absolute;
+      inset: 0;
+      background-color: #e8e9e2;
+      z-index: 4;
+      overflow: hidden;
+    }
+    #root .s2-kicker {
+      position: absolute;
+      left: 98px;
+      top: 86px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 25px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+    }
+    #root .s2-kicker .tick {
+      width: 26px;
+      height: 26px;
+      background: #2334b8;
+    }
+    #root .s2-h1 {
+      position: absolute;
+      left: 92px;
+      top: 132px;
+      font-size: 136px;
+      font-weight: 800;
+      line-height: 0.95;
+      letter-spacing: -0.045em;
+      white-space: nowrap;
+    }
+    #root .s2-h1 .blue {
+      color: #2334b8;
+    }
+    #root .s2-sub {
+      position: absolute;
+      left: 98px;
+      top: 432px;
+      width: 840px;
+      font-size: 36px;
+      font-weight: 600;
+      line-height: 1.34;
+      letter-spacing: -0.015em;
+      color: #2c2f26;
+    }
+    #root .s2-stats {
+      position: absolute;
+      left: 98px;
+      top: 590px;
+      display: flex;
+      gap: 56px;
+    }
+    #root .s2-stat {
+      width: auto;
+    }
+    #root .s2-stat .l {
+      max-width: 250px;
+    }
+    #root .s2-stat .n {
+      font-size: 70px;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.04em;
+    }
+    #root .s2-stat .n.blue {
+      color: #2334b8;
+    }
+    #root .s2-stat .l {
+      margin-top: 12px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 19px;
+      font-weight: 600;
+      line-height: 1.35;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #5d6055;
+    }
+    #root .s2-foot {
+      position: absolute;
+      left: 98px;
+      top: 872px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 28px;
+      font-weight: 600;
+      color: #191b16;
+      white-space: nowrap;
+      opacity: 0;
+    }
+    #root .s2-foot .sep {
+      color: #2334b8;
+      margin: 0 14px;
+    }
+
+    /* notebook panel */
+    #root .s2-panel {
+      position: absolute;
+      left: 1010px;
+      top: 92px;
+      width: 788px;
+      height: 858px;
+      background: #f1f1ea;
+      border: 2px solid #191b16;
+      box-shadow: 10px 10px 0 rgba(25, 27, 22, 0.14);
+      overflow: hidden;
+    }
+    #root .s2-phead {
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 22px;
+      border-bottom: 1.5px solid #191b16;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 21px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+    #root .s2-phead .b {
+      color: #2334b8;
+    }
+    #root .s2-rows {
+      position: relative;
+      height: 800px;
+      padding-top: 4px;
+    }
+    #root .s2-row {
+      position: relative;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 0 22px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 16.5px;
+      line-height: 24px;
+      white-space: nowrap;
+      color: #4d5046;
+      background: #f1f1ea;
+    }
+    #root .s2-row .id {
+      width: 86px;
+      font-weight: 600;
+      color: #2334b8;
+    }
+    #root .s2-row .kind {
+      width: 104px;
+      color: #5d6055;
+    }
+    #root .s2-row .note {
+      flex: 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    #root .s2-row .ln {
+      color: #5d6055;
+      text-align: right;
+    }
+    #root #s2-scan {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 60px;
+      height: 44px;
+      background: rgba(35, 52, 184, 0.13);
+      border-top: 2.5px solid #2334b8;
+      border-bottom: 2.5px solid #2334b8;
+      z-index: 5;
+    }
+    #root #s2-scan-tag {
+      position: absolute;
+      right: 12px;
+      top: 3px;
+      height: 38px;
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      background: #2334b8;
+      color: #f4f4ed;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+    #root .s2-pfoot {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 0;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s2-reveal" data-width="1920" data-height="1080">
+    <div class="s2-grain"></div>
+    <div id="s2-blue">
+      <div class="s2-grain inv"></div>
+    </div>
+
+    <div id="s2-sheet">
+      <div class="s2-grain"></div>
+
+      <div class="s2-kicker" id="s2-kicker"><span class="tick"></span>RAVAKA LEDGER</div>
+      <div class="s2-h1" id="s2-h1">It never<br /><span class="blue">compacts.</span></div>
+      <div class="s2-sub" id="s2-sub">Every step stays in one notebook. Verbatim.</div>
+
+      <div class="s2-stats">
+        <div class="s2-stat" id="s2-stat-1">
+          <div class="n">33</div>
+          <div class="l">steps recorded</div>
+        </div>
+        <div class="s2-stat" id="s2-stat-2">
+          <div class="n">3,491,845</div>
+          <div class="l">characters kept, verbatim</div>
+        </div>
+        <div class="s2-stat" id="s2-stat-3">
+          <div class="n blue">0</div>
+          <div class="l">steps removed</div>
+        </div>
+      </div>
+
+      <div class="s2-foot" id="s2-foot">
+        33 steps<span class="sep">·</span>3,491,845 characters<span class="sep">·</span>nothing
+        removed
+      </div>
+
+      <div class="s2-panel" id="s2-panel">
+        <div class="s2-phead">
+          <span>THE NOTEBOOK</span>
+          <span class="b">33 STEPS · E000001–E000033</span>
+        </div>
+        <div class="s2-rows" id="s2-rows" data-layout-ignore></div>
+        <div id="s2-scan"><div id="s2-scan-tag">re-read before every answer</div></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const STRIPS = [
+        ["E000001", "observation", "workspace snapshot, in full", "1 ln"],
+        ["E000002", "observation", "10 files", "10 ln"],
+        ["E000003", "observation", "CHANGELOG.md", "15 ln"],
+        ["E000004", "observation", "README.md", "15 ln"],
+        ["E000005", "observation", "app/__init__.py", "1 ln"],
+        ["E000006", "observation", "app/config.py", "8 ln"],
+        ["E000007", "observation", "app/invoice.py", "15 ln"],
+        ["E000008", "observation", "app/report.py", "28 ln"],
+        ["E000009", "observation", "data/archive.csv", "100,001 ln"],
+        ["E000010", "observation", "data/orders.csv", "25 ln"],
+        ["E000011", "observation", "docs/manual.md", "98 ln"],
+        ["E000012", "observation", "tests/test_invoice.py", "12 ln"],
+        ["E000013", "user", "the task", "1 ln"],
+        ["E000014", "assistant", "plan", "—"],
+        ["E000015", "tool_result", "shell: unittest · tail 40", "5 ln"],
+        ["E000016", "screen", "shell", "7 ln"],
+        ["E000017", "assistant", "reasoning", "—"],
+        ["E000018", "tool_result", "pwd && ls -la", "14 ln"],
+        ["E000019", "screen", "shell", "8 ln"],
+        ["E000020", "assistant", "next step", "—"],
+        ["E000021", "tool_result", "shell: unittest · tail 40", "19 ln"],
+        ["E000022", "screen", "shell", "8 ln"],
+        ["E000023", "assistant", "what the tests show", "3 ln"],
+        ["E000024", "tool_result", "app/invoice.py", "15 ln"],
+        ["E000025", "screen", "read_file", "8 ln"],
+        ["E000026", "assistant", "the fix", "3 ln"],
+        ["E000027", "tool_result", "wrote app/invoice.py", "1 ln"],
+        ["E000028", "screen", "write_file", "3 ln"],
+        ["E000029", "assistant", "re-run tests", "—"],
+        ["E000030", "tool_result", "shell: unittest · tail 20", "11 ln"],
+        ["E000031", "screen", "shell", "8 ln"],
+        ["E000032", "assistant", "closing answer", "—"],
+        ["E000033", "tool_result", "Task marked complete.", "1 ln"],
+      ];
+
+      const rowsEl = document.getElementById("s2-rows");
+      rowsEl.innerHTML = STRIPS.map(
+        ([id, kind, note, ln]) =>
+          `<div class="s2-row"><span class="id">${id}</span><span class="kind">${kind}</span><span class="note">${note}</span><span class="ln">${ln}</span></div>`,
+      ).join("");
+
+      const raw = gsap.timeline(); // unpaused child; exported wrapper owns pause/seek
+      // Global 1.2x slower pace (69.0 s → 82.8 s cut).
+      raw.timeScale(1 / 1.2);
+
+      // Blue full frame → paper sheet slides up.
+      raw.fromTo("#s2-sheet", { yPercent: 100 }, { yPercent: 0, duration: 0.5, ease: "power4.out" }, 0);
+
+      // Left column lands as the sheet settles.
+      raw.fromTo("#s2-kicker", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.36, ease: "power4.out" }, 0.34);
+      raw.fromTo("#s2-h1", { opacity: 0, y: 54 }, { opacity: 1, y: 0, duration: 0.5, ease: "power4.out" }, 0.42);
+      raw.fromTo("#s2-sub", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.4, ease: "power4.out" }, 0.66);
+      raw.fromTo(".s2-stat", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.4, ease: "power4.out", stagger: 0.1 }, 0.9);
+      raw.to("#s2-foot", { opacity: 1, duration: 0.3, ease: "power2.out" }, 5.2);
+
+      // Notebook strips feed in 0.5–2.8 s.
+      raw.fromTo("#s2-panel", { opacity: 0, x: 44 }, { opacity: 1, x: 0, duration: 0.42, ease: "power4.out" }, 0.4);
+      raw.fromTo(
+        ".s2-row",
+        { opacity: 0, x: -34 },
+        { opacity: 1, x: 0, duration: 0.22, ease: "power4.out", stagger: 0.068 },
+        0.52,
+      );
+
+      // Scan bar sweeps top to bottom 3.2–4.4 s.
+      raw.fromTo("#s2-scan", { y: 0, opacity: 0 }, { opacity: 1, duration: 0.14, ease: "power1.out" }, 2.9);
+      raw.to("#s2-scan", { y: 712, duration: 1.4, ease: "power2.inOut" }, 2.95);
+      raw.to("#s2-scan", { opacity: 0, duration: 0.14, ease: "power1.in" }, 4.42);
+
+      // Subline swaps to the scan explanation while the bar sweeps.
+      raw.to("#s2-sub", { opacity: 0, y: -14, duration: 0.16, ease: "power2.in" }, 3.06);
+      // Notebook and text whip left 7.5–8.0 s.
+      raw.to("#s2-sheet", { x: -2000, duration: 0.46, ease: "power3.in" }, 7.54);
+
+      // Export a wrapper timeline: external seeks are given real 82.8 s cut time,
+      // and this wrapper runs the authored tweens through raw's 1/1.2 timeScale.
+      const tl = gsap.timeline({ paused: true });
+      tl.add(raw);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s2-reveal"] = tl;
+      tl.seek(0);
+    })();
+  </script>
+</template>

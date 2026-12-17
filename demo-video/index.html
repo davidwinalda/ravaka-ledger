@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Ravaka Ledger — The Notebook That Never Compacts</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #e8e9e2;
+      }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #e8e9e2;
+        font-family: "Montserrat", sans-serif;
+      }
+      .scene-host {
+        position: absolute;
+        inset: 0;
+        width: 1920px;
+        height: 1080px;
+        isolation: isolate;
+      }
+      #captions {
+        z-index: 5;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="82.8"
+      data-fps="30"
+      data-width="1920"
+      data-height="1080"
+    >
+      <!-- 1 · Hook: one row out of 100,000 (0–7.8 s) -->
+      <div
+        id="s1-hook"
+        class="scene-host"
+        data-composition-id="s1-hook"
+        data-composition-src="compositions/s1-hook.html"
+        data-start="0"
+        data-duration="7.8"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <!-- 2 · Reveal: it never compacts (7.8–17.4 s) -->
+      <div
+        id="s2-reveal"
+        class="scene-host"
+        data-composition-id="s2-reveal"
+        data-composition-src="compositions/s2-reveal.html"
+        data-start="7.8"
+        data-duration="9.6"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <!-- 3 · Three ways to remember (17.4–32.4 s) -->
+      <div
+        id="s3-memory"
+        class="scene-host"
+        data-composition-id="s3-memory"
+        data-composition-src="compositions/s3-memory.html"
+        data-start="17.4"
+        data-duration="15"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <!-- 4 · Receipts: proof, not trust (32.4–45.6 s) -->
+      <div
+        id="s4-receipts"
+        class="scene-host"
+        data-composition-id="s4-receipts"
+        data-composition-src="compositions/s4-receipts.html"
+        data-start="32.4"
+        data-duration="13.2"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <!-- 5 · The real 1.9M-token session (45.6–56.4 s) -->
+      <div
+        id="s5-real-run"
+        class="scene-host"
+        data-composition-id="s5-real-run"
+        data-composition-src="compositions/s5-real-run.html"
+        data-start="45.6"
+        data-duration="10.8"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <!-- 6 · Tamper check: change one fact (56.4–67.2 s) -->
+      <div
+        id="s6-tamper"
+        class="scene-host"
+        data-composition-id="s6-tamper"
+        data-composition-src="compositions/s6-tamper.html"
+        data-start="56.4"
+        data-duration="10.8"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <!-- 7 · Cost: one full read, 86% from cache (67.2–74.4 s) -->
+      <div
+        id="s7-cost"
+        class="scene-host"
+        data-composition-id="s7-cost"
+        data-composition-src="compositions/s7-cost.html"
+        data-start="67.2"
+        data-duration="7.2"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <!-- 8 · End card: it never compacts (74.4–82.8 s) -->
+      <div
+        id="s8-end"
+        class="scene-host"
+        data-composition-id="s8-end"
+        data-composition-src="compositions/s8-end.html"
+        data-start="74.4"
+        data-duration="8.4"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <!-- Captions: one track, every group -->
+      <div
+        id="captions"
+        class="scene-host"
+        data-composition-id="captions"
+        data-composition-src="compositions/captions.html"
+        data-start="0"
+        data-duration="82.8"
+        data-track-index="2"
+        data-track-kind="captions"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <!-- Narration: en-US-BrianNeural, one clip per spoken line, fitted to its scene -->
+      <audio
+        id="vo-01-hook"
+        class="clip"
+        src="assets/audio/voice/01-hook.wav"
+        data-start="0.36"
+        data-duration="7.245"
+        data-track-index="4"
+        data-volume="1.0"
+      ></audio>
+      <audio
+        id="vo-02-reveal"
+        class="clip"
+        src="assets/audio/voice/02-reveal.wav"
+        data-start="8.10"
+        data-duration="9.169"
+        data-track-index="4"
+        data-volume="1.0"
+      ></audio>
+      <audio
+        id="vo-03a-same-ai"
+        class="clip"
+        src="assets/audio/voice/03a-same-ai.wav"
+        data-start="17.64"
+        data-duration="5.108"
+        data-track-index="4"
+        data-volume="1.0"
+      ></audio>
+      <audio
+        id="vo-03b-search-first"
+        class="clip"
+        src="assets/audio/voice/03b-search-first.wav"
+        data-start="22.80"
+        data-duration="2.886"
+        data-track-index="4"
+        data-volume="1.0"
+      ></audio>
+      <audio
+        id="vo-03c-last-minutes"
+        class="clip"
+        src="assets/audio/voice/03c-last-minutes.wav"
+        data-start="25.80"
+        data-duration="2.746"
+        data-track-index="4"
+        data-volume="1.0"
+      ></audio>
+      <audio
+        id="vo-03d-whole-notebook"
+        class="clip"
+        src="assets/audio/voice/03d-whole-notebook.wav"
+        data-start="28.80"
+        data-duration="2.074"
+        data-track-index="4"
+        data-volume="1.0"
+      ></audio>
+      <audio
+        id="vo-04a-prove"
+        class="clip"
+        src="assets/audio/voice/04a-prove.wav"
+        data-start="32.58"
+        data-duration="1.874"
+        data-track-index="4"
+        data-volume="1.0"
+      ></audio>
+      <audio
+        id="vo-04b-receipt"
+        class="clip"
+        src="assets/audio/voice/04b-receipt.wav"
+        data-start="34.86"
+        data-duration="3.744"
+        data-track-index="4"
+        data-volume="1.0"
+      ></audio>
+      <audio
+        id="vo-04c-click"
+        class="clip"
+        src="assets/audio/voice/04c-click.wav"
+        data-start="38.70"
+        data-duration="1.528"
+        data-track-index="4"
+        data-volume="1.0"
+      ></audio>
+      <audio
+        id="vo-04d-rejected"
+        class="clip"
+        src="assets/audio/voice/04d-rejected.wav"
+        data-start="41.10"
+        data-duration="2.767"
+        data-track-index="4"
+        data-volume="1.0"
+      ></audio>
+      <audio
+        id="vo-05a-real-session"
+        class="clip"
+        src="assets/audio/voice/05a-real-session.wav"
+        data-start="45.78"
+        data-duration="5.127"
+        data-track-index="4"
+        data-volume="1.0"
+      ></audio>
+      <audio
+        id="vo-05b-one-request"
+        class="clip"
+        src="assets/audio/voice/05b-one-request.wav"
+        data-start="51.00"
+        data-duration="5.242"
+        data-track-index="4"
+        data-volume="1.0"
+      ></audio>
+      <audio
+        id="vo-06a1-change"
+        class="clip"
+        src="assets/audio/voice/06a1-change.wav"
+        data-start="56.58"
+        data-duration="2.016"
+        data-track-index="4"
+        data-volume="1.0"
+      ></audio>
+      <audio
+        id="vo-06a2-becomes"
+        class="clip"
+        src="assets/audio/voice/06a2-becomes.wav"
+        data-start="58.78"
+        data-duration="1.991"
+        data-track-index="4"
+        data-volume="1.0"
+      ></audio>
+      <audio
+        id="vo-06b-caught"
+        class="clip"
+        src="assets/audio/voice/06b-caught.wav"
+        data-start="60.84"
+        data-duration="2.045"
+        data-track-index="4"
+        data-volume="1.0"
+      ></audio>
+      <audio
+        id="vo-06c-edited"
+        class="clip"
+        src="assets/audio/voice/06c-edited.wav"
+        data-start="62.94"
+        data-duration="2.29"
+        data-track-index="4"
+        data-volume="1.0"
+      ></audio>
+      <audio
+        id="vo-07-cost"
+        class="clip"
+        src="assets/audio/voice/07-cost.wav"
+        data-start="67.38"
+        data-duration="5.909"
+        data-track-index="4"
+        data-volume="1.0"
+      ></audio>
+      <audio
+        id="vo-08-end"
+        class="clip"
+        src="assets/audio/voice/08-end.wav"
+        data-start="74.64"
+        data-duration="3.714"
+        data-track-index="4"
+        data-volume="1.0"
+      ></audio>
+
+      <!-- Music: "Easy Lemon" by Kevin MacLeod (CC BY 4.0), 82.8 s bed with ducking baked in -->
+      <audio
+        id="bgm-bed"
+        class="clip"
+        src="assets/audio/bgm-easy-lemon-bed.wav"
+        data-start="0"
+        data-duration="82.8"
+        data-track-index="3"
+        data-volume="0.56"
+      ></audio>
+
+      <!-- Sound effects: one lane, peaks one frame after their picture -->
+      <audio
+        id="sfx-paper"
+        class="clip"
+        src="assets/audio/sfx-paper.mp3"
+        data-start="2.04"
+        data-duration="3.27"
+        data-media-start="0.7"
+        data-track-index="6"
+        data-volume="2.3"
+        data-fade-in="0.15"
+        data-fade-out="0.4"
+      ></audio>
+      <audio
+        id="sfx-whoosh-open"
+        class="clip"
+        src="assets/audio/sfx-whoosh.mp3"
+        data-start="6.624"
+        data-duration="1.8"
+        data-media-start="0.12"
+        data-track-index="6"
+        data-volume="0.5"
+        data-fade-out="0.5"
+      ></audio>
+      <audio
+        id="sfx-whoosh-whip"
+        class="clip"
+        src="assets/audio/sfx-whoosh.mp3"
+        data-start="16.464"
+        data-duration="1.5"
+        data-media-start="0.16"
+        data-track-index="6"
+        data-volume="0.4"
+        data-fade-out="0.4"
+      ></audio>
+      <audio
+        id="sfx-click-chip"
+        class="clip"
+        src="assets/audio/sfx-click.mp3"
+        data-start="29.4"
+        data-duration="0.04"
+        data-track-index="6"
+        data-volume="1.0"
+      ></audio>
+      <audio
+        id="sfx-hit-whole"
+        class="clip"
+        src="assets/audio/sfx-hit.mp3"
+        data-start="31.92"
+        data-duration="0.17"
+        data-track-index="6"
+        data-volume="2.7"
+      ></audio>
+      <audio
+        id="sfx-click-receipt"
+        class="clip"
+        src="assets/audio/sfx-click.mp3"
+        data-start="38.724"
+        data-duration="0.04"
+        data-track-index="6"
+        data-volume="0.95"
+      ></audio>
+      <audio
+        id="sfx-hit-resolves"
+        class="clip"
+        src="assets/audio/sfx-hit.mp3"
+        data-start="39.54"
+        data-duration="0.17"
+        data-track-index="6"
+        data-volume="2.1"
+      ></audio>
+      <audio
+        id="sfx-hit-reject"
+        class="clip"
+        src="assets/audio/sfx-hit.mp3"
+        data-start="42.36"
+        data-duration="0.17"
+        data-track-index="6"
+        data-volume="2.3"
+      ></audio>
+      <audio
+        id="sfx-hit-count"
+        class="clip"
+        src="assets/audio/sfx-hit.mp3"
+        data-start="52.716"
+        data-duration="0.17"
+        data-track-index="6"
+        data-volume="2.4"
+      ></audio>
+      <audio
+        id="sfx-whoosh-dark"
+        class="clip"
+        src="assets/audio/sfx-whoosh.mp3"
+        data-start="55.08"
+        data-duration="1.68"
+        data-media-start="0.15"
+        data-track-index="6"
+        data-volume="0.55"
+        data-fade-out="0.4"
+      ></audio>
+      <audio
+        id="sfx-hit-tamper"
+        class="clip"
+        src="assets/audio/sfx-hit.mp3"
+        data-start="62.82"
+        data-duration="0.17"
+        data-track-index="6"
+        data-volume="2.3"
+      ></audio>
+      <audio
+        id="sfx-whoosh-cost"
+        class="clip"
+        src="assets/audio/sfx-whoosh.mp3"
+        data-start="66.384"
+        data-duration="1.56"
+        data-media-start="0.16"
+        data-track-index="6"
+        data-volume="0.42"
+        data-fade-out="0.4"
+      ></audio>
+      <audio
+        id="sfx-hit-end"
+        class="clip"
+        src="assets/audio/sfx-hit.mp3"
+        data-start="73.752"
+        data-duration="0.17"
+        data-track-index="6"
+        data-volume="2.4"
+      ></audio>
+      <audio
+        id="sfx-click-stamp"
+        class="clip"
+        src="assets/audio/sfx-click.mp3"
+        data-start="77.304"
+        data-duration="0.04"
+        data-track-index="6"
+        data-volume="0.95"
+      ></audio>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const mainTl = gsap.timeline({ paused: true });
+      mainTl.to({}, { duration: 82.8, ease: "none" }, 0);
+      window.__timelines["main"] = mainTl;
+    </script>
+  </body>
+</html>

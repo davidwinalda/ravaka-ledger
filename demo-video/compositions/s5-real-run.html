@@ -1,0 +1,356 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background-color: #e8e9e2;
+      color: #191b16;
+      font-family: "Montserrat", sans-serif;
+    }
+    #root .s5-grain {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(25, 27, 22, 0.15) 1px, transparent 1.25px);
+      background-size: 6px 6px;
+    }
+    #root .s5-kicker {
+      position: absolute;
+      left: 98px;
+      top: 80px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: 0.13em;
+      color: #2334b8;
+      white-space: nowrap;
+    }
+    #root .s5-kicker .tick {
+      width: 20px;
+      height: 20px;
+      background: #2334b8;
+    }
+    #root .s5-h2 {
+      position: absolute;
+      left: 94px;
+      top: 122px;
+      width: 640px;
+      font-size: 60px;
+      font-weight: 800;
+      line-height: 1.02;
+      letter-spacing: -0.035em;
+    }
+    #root .s5-facts {
+      position: absolute;
+      left: 98px;
+      top: 334px;
+      width: 620px;
+    }
+    #root .s5-fact {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      height: 52px;
+      white-space: nowrap;
+    }
+    #root .s5-fact .n {
+      min-width: 128px;
+      font-size: 42px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1;
+    }
+    #root .s5-fact .t {
+      font-size: 23px;
+      font-weight: 600;
+      color: #2c2f26;
+    }
+    #root .s5-countlabel {
+      position: absolute;
+      left: 98px;
+      top: 542px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: 0.13em;
+      color: #5d6055;
+    }
+    #root .s5-count {
+      position: absolute;
+      left: 92px;
+      top: 564px;
+      font-size: 112px;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.05em;
+      color: #191b16;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    #root .s5-countlabel-b {
+      position: absolute;
+      left: 98px;
+      top: 690px;
+      font-size: 28px;
+      font-weight: 600;
+      color: #2c2f26;
+      white-space: nowrap;
+    }
+    #root .s5-countlabel-b b {
+      color: #2334b8;
+    }
+    #root .s5-window {
+      position: absolute;
+      left: 98px;
+      top: 756px;
+      width: 604px;
+    }
+    #root .s5-wrow {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      white-space: nowrap;
+    }
+    #root .s5-wlabel {
+      font-size: 22px;
+      font-weight: 600;
+      color: #2c2f26;
+    }
+    #root .s5-wpct {
+      font-size: 34px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #2334b8;
+    }
+    #root .s5-bar {
+      position: relative;
+      margin-top: 10px;
+      width: 600px;
+      height: 24px;
+      background: #dcded2;
+      border: 1.5px solid #191b16;
+      overflow: hidden;
+    }
+    #root #s5-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: #2334b8;
+      transform-origin: left center;
+    }
+    #root .s5-ticks {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      justify-content: space-between;
+    }
+    #root .s5-ticks span {
+      width: 1.5px;
+      height: 100%;
+      background: rgba(25, 27, 22, 0.32);
+    }
+    #root .s5-wnote {
+      margin-top: 9px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 18px;
+      font-weight: 600;
+      color: #5d6055;
+      white-space: nowrap;
+    }
+
+    /* real screenshot */
+    #root #s5-shot {
+      position: absolute;
+      left: 740px;
+      top: 170px;
+      width: 1090px;
+      height: 787.2px;
+      background: #f1f1ea;
+      border: 2px solid #191b16;
+      box-shadow: 11px 11px 0 rgba(25, 27, 22, 0.16);
+      overflow: hidden;
+    }
+    #root #s5-shot img {
+      display: block;
+      width: 1090px;
+      height: 787.2px;
+    }
+    #root #s5-ring {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1090px;
+      height: 787.2px;
+      overflow: visible;
+    }
+    #root #s5-ring rect {
+      fill: none;
+      stroke: #2334b8;
+      stroke-width: 5;
+    }
+    #root #s5-ringtag {
+      position: absolute;
+      left: 286px;
+      top: 592px;
+      padding: 4px 12px 5px;
+      background: #2334b8;
+      color: #f4f4ed;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      opacity: 0;
+    }
+
+    /* dark sheet carrying the next world */
+    #root #s5-dark {
+      position: absolute;
+      inset: 0;
+      z-index: 30;
+      background-color: #15170f;
+      overflow: hidden;
+    }
+    #root #s5-dark .grain {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(236, 238, 228, 0.06) 1px, transparent 1.25px);
+      background-size: 6px 6px;
+    }
+    #root #s5-dark .h {
+      position: absolute;
+      left: 96px;
+      top: 86px;
+      font-size: 94px;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      color: #eceee4;
+      white-space: nowrap;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s5-real-run" data-width="1920" data-height="1080">
+    <div class="s5-grain"></div>
+
+    <div class="s5-kicker" id="s5-kicker"><span class="tick"></span>REAL SESSION · SUBQ SAVANT</div>
+    <div class="s5-h2" id="s5-h2">It read its whole history before answering.</div>
+
+    <div class="s5-facts">
+      <div class="s5-fact" id="s5-fact-1"><span class="n">33</span><span class="t">steps recorded</span></div>
+      <div class="s5-fact" id="s5-fact-2"><span class="n">100,000</span><span class="t">rows in one archive, read in full</span></div>
+      <div class="s5-fact" id="s5-fact-3"><span class="n">5 / 5</span><span class="t">closing claims with proof</span></div>
+    </div>
+
+    <div class="s5-countlabel" id="s5-countlabel">LARGEST REQUEST · MEASURED BY THE API</div>
+    <div class="s5-count" id="s5-count">0</div>
+    <div class="s5-countlabel-b" id="s5-countlabel-b">tokens <b>in one request</b></div>
+
+    <div class="s5-window" id="s5-window">
+      <div class="s5-wrow">
+        <span class="s5-wlabel">of Savant's 4,000,000-token window</span>
+        <span class="s5-wpct" id="s5-wpct">0%</span>
+      </div>
+      <div class="s5-bar">
+        <div id="s5-fill"></div>
+        <div class="s5-ticks"><span></span><span></span><span></span><span></span><span></span></div>
+      </div>
+      <div class="s5-wnote">1,905,278 ÷ 4,000,000 = 47.6% → 48% of the window used</div>
+    </div>
+
+    <div id="s5-shot">
+      <img src="assets/ui/run-top.png" alt="Real Ravaka Ledger session report for the 1M-token run: 33 steps, memory size 1,905,278 tokens, 7 AI turns, 5/5 claims with proof, 78% cache reuse" />
+      <svg id="s5-ring" viewBox="0 0 1090 787.2" aria-hidden="true">
+        <rect x="286" y="626" width="180" height="100" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" />
+      </svg>
+      <div id="s5-ringtag">LARGEST REQUEST</div>
+    </div>
+
+    <div id="s5-dark">
+      <div class="grain"></div>
+      <div class="h">Change one fact.</div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const countEl = document.getElementById("s5-count");
+      const pctEl = document.getElementById("s5-wpct");
+      const counter = { v: 0 };
+      const winPct = { v: 0 };
+
+      const raw = gsap.timeline(); // unpaused child; exported wrapper owns pause/seek
+      // Global 1.2x slower pace (69.0 s → 82.8 s cut).
+      raw.timeScale(1 / 1.2);
+
+      // Screenshot enters from the right (the previous panel whipped away).
+      raw.fromTo("#s5-shot", { opacity: 0, x: 130 }, { opacity: 1, x: 0, duration: 0.58, ease: "power4.out" }, 0.1);
+
+      // Left column.
+      raw.fromTo("#s5-kicker", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.34, ease: "power4.out" }, 0.2);
+      raw.fromTo("#s5-h2", { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.46, ease: "power4.out" }, 0.28);
+      raw.fromTo(".s5-fact", { opacity: 0, x: -22 }, { opacity: 1, x: 0, duration: 0.36, ease: "power4.out", stagger: 0.09 }, 0.62);
+
+      // 4.45–5.9: count up to the measured request size.
+      raw.fromTo("#s5-countlabel", { opacity: 0 }, { opacity: 1, duration: 0.26, ease: "power2.out" }, 4.32);
+      raw.fromTo("#s5-count", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.3, ease: "power4.out" }, 4.42);
+      raw.to(
+        counter,
+        {
+          v: 1905278,
+          duration: 1.45,
+          ease: "power2.out",
+          onUpdate: () => {
+            countEl.textContent = Math.round(counter.v).toLocaleString("en-US");
+          },
+        },
+        4.45,
+      );
+      raw.fromTo("#s5-countlabel-b", { opacity: 0 }, { opacity: 1, duration: 0.26, ease: "power2.out" }, 5.5);
+
+      // Blue ring traces the "Memory size" cell as the count lands.
+      raw.fromTo(
+        "#s5-ring rect",
+        { strokeDashoffset: 1 },
+        { strokeDashoffset: 0, duration: 0.42, ease: "power2.inOut" },
+        5.78,
+      );
+      raw.fromTo("#s5-ringtag", { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.26, ease: "power4.out" }, 5.98);
+
+      // 6.85–8.0: the 4M window bar fills to 48%.
+      raw.fromTo("#s5-window", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.36, ease: "power4.out" }, 6.7);
+      raw.fromTo("#s5-fill", { scaleX: 0 }, { scaleX: 0.476, duration: 1.12, ease: "power2.out" }, 6.85);
+      raw.to(
+        winPct,
+        {
+          v: 48,
+          duration: 0.85,
+          ease: "power2.out",
+          onUpdate: () => {
+            pctEl.textContent = Math.round(winPct.v) + "%";
+          },
+        },
+        6.85,
+      );
+
+      // 8.05–8.55: dark sheet wipes up carrying the next headline.
+      raw.fromTo("#s5-dark", { yPercent: 100 }, { yPercent: 0, duration: 0.52, ease: "power3.inOut" }, 8.05);
+
+      // Export a wrapper timeline: external seeks are given real 82.8 s cut time,
+      // and this wrapper runs the authored tweens through raw's 1/1.2 timeScale.
+      const tl = gsap.timeline({ paused: true });
+      tl.add(raw);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s5-real-run"] = tl;
+      tl.seek(0);
+    })();
+  </script>
+</template>

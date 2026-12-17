@@ -1,0 +1,170 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    #root .cap {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 34px;
+      height: auto;
+      width: auto;
+      display: flex;
+      justify-content: center;
+      padding: 0 120px;
+      opacity: 0;
+    }
+    #root .cap span {
+      display: inline-block;
+      max-width: 1600px;
+      background: #f4f4ed;
+      color: #191b16;
+      border: 1.5px solid #191b16;
+      border-left: 8px solid #2334b8;
+      box-shadow: 5px 5px 0 rgba(25, 27, 22, 0.16);
+      padding: 10px 26px 12px 22px;
+      font-family: "Montserrat", sans-serif;
+      font-weight: 600;
+      font-size: 34px;
+      line-height: 1.24;
+      letter-spacing: -0.005em;
+      text-align: center;
+      white-space: nowrap;
+    }
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1920" data-height="1080">
+      <div id="cap-0" class="clip cap" data-start="0.36" data-duration="1.14"><span>An AI worker read</span></div>
+      <div id="cap-1" class="clip cap" data-start="1.57" data-duration="1.57"><span>a hundred thousand rows.</span></div>
+      <div id="cap-2" class="clip cap" data-start="3.18" data-duration="2.08"><span>Later, it only keeps a summary.</span></div>
+      <div id="cap-3" class="clip cap" data-start="5.31" data-duration="2.3"><span>The one row that matters? Gone.</span></div>
+      <div id="cap-4" class="clip cap" data-start="8.1" data-duration="1.44"><span>This is Ravaka Ledger.</span></div>
+      <div id="cap-5" class="clip cap" data-start="9.58" data-duration="2.39"><span>Every step is written down, verbatim.</span></div>
+      <div id="cap-6" class="clip cap" data-start="12.01" data-duration="1.52"><span>Nothing summarised.</span></div>
+      <div id="cap-7" class="clip cap" data-start="13.57" data-duration="1.37"><span>Nothing thrown away.</span></div>
+      <div id="cap-8" class="clip cap" data-start="14.98" data-duration="1.16"><span>Before every answer,</span></div>
+      <div id="cap-9" class="clip cap" data-start="16.18" data-duration="1.09"><span>it re-reads it all.</span></div>
+      <div id="cap-10" class="clip cap" data-start="17.64" data-duration="2.56"><span>Same AI. Same nine questions.</span></div>
+      <div id="cap-11" class="clip cap" data-start="20.24" data-duration="2.52"><span>Same grading. Only memory changes.</span></div>
+      <div id="cap-12" class="clip cap" data-start="22.8" data-duration="1.69"><span>Search first: eight chunks,</span></div>
+      <div id="cap-13" class="clip cap" data-start="24.56" data-duration="1.13"><span>three out of nine.</span></div>
+      <div id="cap-14" class="clip cap" data-start="25.8" data-duration="1.03"><span>Last few minutes:</span></div>
+      <div id="cap-15" class="clip cap" data-start="26.87" data-duration="1.67"><span>five and a half out of nine.</span></div>
+      <div id="cap-16" class="clip cap" data-start="28.8" data-duration="2.07"><span>The whole notebook: nine out of nine.</span></div>
+      <div id="cap-17" class="clip cap" data-start="32.58" data-duration="1.87"><span>It also has to prove its answers.</span></div>
+      <div id="cap-18" class="clip cap" data-start="34.86" data-duration="2.1"><span>Every claim points to a receipt:</span></div>
+      <div id="cap-19" class="clip cap" data-start="37.03" data-duration="1.58"><span>an exact event and line.</span></div>
+      <div id="cap-20" class="clip cap" data-start="38.7" data-duration="1.53"><span>Click it: the line lights up.</span></div>
+      <div id="cap-21" class="clip cap" data-start="41.1" data-duration="1.34"><span>No matching line?</span></div>
+      <div id="cap-22" class="clip cap" data-start="42.48" data-duration="1.38"><span>The claim is rejected.</span></div>
+      <div id="cap-23" class="clip cap" data-start="45.78" data-duration="1.36"><span>This is a real session</span></div>
+      <div id="cap-24" class="clip cap" data-start="47.2" data-duration="0.93"><span>on SubQ Savant:</span></div>
+      <div id="cap-25" class="clip cap" data-start="48.19" data-duration="1.17"><span>thirty-three steps,</span></div>
+      <div id="cap-26" class="clip cap" data-start="49.42" data-duration="1.48"><span>a hundred thousand rows.</span></div>
+      <div id="cap-27" class="clip cap" data-start="51" data-duration="1.15"><span>One request carries</span></div>
+      <div id="cap-28" class="clip cap" data-start="52.19" data-duration="1.87"><span>one point nine million tokens —</span></div>
+      <div id="cap-29" class="clip cap" data-start="54.1" data-duration="2.14"><span>almost half the four million window.</span></div>
+      <div id="cap-30" class="clip cap" data-start="56.58" data-duration="2.02"><span>Change one value in a copy.</span></div>
+      <div id="cap-31" class="clip cap" data-start="58.78" data-duration="1.99"><span>Thirty-seven becomes ninety-nine.</span></div>
+      <div id="cap-32" class="clip cap" data-start="60.84" data-duration="2.06"><span>The ledger catches it at event six.</span></div>
+      <div id="cap-33" class="clip cap" data-start="62.94" data-duration="1.16"><span>This record was edited</span></div>
+      <div id="cap-34" class="clip cap" data-start="64.14" data-duration="1.09"><span>after it was written.</span></div>
+      <div id="cap-35" class="clip cap" data-start="67.38" data-duration="2.11"><span>Reading everything sounds expensive?</span></div>
+      <div id="cap-36" class="clip cap" data-start="69.53" data-duration="1.35"><span>It reads in full once —</span></div>
+      <div id="cap-37" class="clip cap" data-start="70.92" data-duration="1.35"><span>then eighty-six percent</span></div>
+      <div id="cap-38" class="clip cap" data-start="72.31" data-duration="0.98"><span>comes from cache.</span></div>
+      <div id="cap-39" class="clip cap" data-start="74.64" data-duration="2.12"><span>One notebook. Every step.</span></div>
+      <div id="cap-40" class="clip cap" data-start="76.8" data-duration="1.55"><span>Every answer, with proof.</span></div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#cap-0", { opacity: 0 }, { opacity: 1, duration: 0.09, ease: "power2.out" }, 0.36);
+      tl.to("#cap-0", { opacity: 0, duration: 0.09, ease: "power2.in" }, 1.41);
+      tl.fromTo("#cap-1", { opacity: 0 }, { opacity: 1, duration: 0.09, ease: "power2.out" }, 1.57);
+      tl.to("#cap-1", { opacity: 0, duration: 0.09, ease: "power2.in" }, 3.05);
+      tl.fromTo("#cap-2", { opacity: 0 }, { opacity: 1, duration: 0.09, ease: "power2.out" }, 3.18);
+      tl.to("#cap-2", { opacity: 0, duration: 0.09, ease: "power2.in" }, 5.18);
+      tl.fromTo("#cap-3", { opacity: 0 }, { opacity: 1, duration: 0.09, ease: "power2.out" }, 5.31);
+      tl.to("#cap-3", { opacity: 0, duration: 0.09, ease: "power2.in" }, 7.52);
+      tl.fromTo("#cap-4", { opacity: 0 }, { opacity: 1, duration: 0.09, ease: "power2.out" }, 8.1);
+      tl.to("#cap-4", { opacity: 0, duration: 0.09, ease: "power2.in" }, 9.45);
+      tl.fromTo("#cap-5", { opacity: 0 }, { opacity: 1, duration: 0.09, ease: "power2.out" }, 9.58);
+      tl.to("#cap-5", { opacity: 0, duration: 0.09, ease: "power2.in" }, 11.88);
+      tl.fromTo("#cap-6", { opacity: 0 }, { opacity: 1, duration: 0.09, ease: "power2.out" }, 12.01);
+      tl.to("#cap-6", { opacity: 0, duration: 0.09, ease: "power2.in" }, 13.44);
+      tl.fromTo("#cap-7", { opacity: 0 }, { opacity: 1, duration: 0.09, ease: "power2.out" }, 13.57);
+      tl.to("#cap-7", { opacity: 0, duration: 0.09, ease: "power2.in" }, 14.85);
+      tl.fromTo("#cap-8", { opacity: 0 }, { opacity: 1, duration: 0.09, ease: "power2.out" }, 14.98);
+      tl.to("#cap-8", { opacity: 0, duration: 0.09, ease: "power2.in" }, 16.05);
+      tl.fromTo("#cap-9", { opacity: 0 }, { opacity: 1, duration: 0.09, ease: "power2.out" }, 16.18);
+      tl.to("#cap-9", { opacity: 0, duration: 0.09, ease: "power2.in" }, 17.18);
+      tl.fromTo("#cap-10", { opacity: 0 }, { opacity: 1, duration: 0.09, ease: "power2.out" }, 17.64);
+      tl.to("#cap-10", { opacity: 0, duration: 0.09, ease: "power2.in" }, 20.11);
+      tl.fromTo("#cap-11", { opacity: 0 }, { opacity: 1, duration: 0.09, ease: "power2.out" }, 20.24);
+      tl.to("#cap-11", { opacity: 0, duration: 0.09, ease: "power2.in" }, 22.67);
+      tl.fromTo("#cap-12", { opacity: 0 }, { opacity: 1, duration: 0.09, ease: "power2.out" }, 22.8);
+      tl.to("#cap-12", { opacity: 0, duration: 0.09, ease: "power2.in" }, 24.4);
+      tl.fromTo("#cap-13", { opacity: 0 }, { opacity: 1, duration: 0.09, ease: "power2.out" }, 24.56);
+      tl.to("#cap-13", { opacity: 0, duration: 0.09, ease: "power2.in" }, 25.6);
+      tl.fromTo("#cap-14", { opacity: 0 }, { opacity: 1, duration: 0.09, ease: "power2.out" }, 25.8);
+      tl.to("#cap-14", { opacity: 0, duration: 0.09, ease: "power2.in" }, 26.74);
+      tl.fromTo("#cap-15", { opacity: 0 }, { opacity: 1, duration: 0.09, ease: "power2.out" }, 26.87);
+      tl.to("#cap-15", { opacity: 0, duration: 0.09, ease: "power2.in" }, 28.46);
+      tl.fromTo("#cap-16", { opacity: 0 }, { opacity: 1, duration: 0.09, ease: "power2.out" }, 28.8);
+      tl.to("#cap-16", { opacity: 0, duration: 0.09, ease: "power2.in" }, 30.78);
+      tl.fromTo("#cap-17", { opacity: 0 }, { opacity: 1, duration: 0.09, ease: "power2.out" }, 32.58);
+      tl.to("#cap-17", { opacity: 0, duration: 0.09, ease: "power2.in" }, 34.36);
+      tl.fromTo("#cap-18", { opacity: 0 }, { opacity: 1, duration: 0.09, ease: "power2.out" }, 34.86);
+      tl.to("#cap-18", { opacity: 0, duration: 0.09, ease: "power2.in" }, 36.87);
+      tl.fromTo("#cap-19", { opacity: 0 }, { opacity: 1, duration: 0.09, ease: "power2.out" }, 37.03);
+      tl.to("#cap-19", { opacity: 0, duration: 0.09, ease: "power2.in" }, 38.51);
+      tl.fromTo("#cap-20", { opacity: 0 }, { opacity: 1, duration: 0.09, ease: "power2.out" }, 38.7);
+      tl.to("#cap-20", { opacity: 0, duration: 0.09, ease: "power2.in" }, 40.14);
+      tl.fromTo("#cap-21", { opacity: 0 }, { opacity: 1, duration: 0.09, ease: "power2.out" }, 41.1);
+      tl.to("#cap-21", { opacity: 0, duration: 0.09, ease: "power2.in" }, 42.35);
+      tl.fromTo("#cap-22", { opacity: 0 }, { opacity: 1, duration: 0.09, ease: "power2.out" }, 42.48);
+      tl.to("#cap-22", { opacity: 0, duration: 0.09, ease: "power2.in" }, 43.78);
+      tl.fromTo("#cap-23", { opacity: 0 }, { opacity: 1, duration: 0.09, ease: "power2.out" }, 45.78);
+      tl.to("#cap-23", { opacity: 0, duration: 0.09, ease: "power2.in" }, 47.05);
+      tl.fromTo("#cap-24", { opacity: 0 }, { opacity: 1, duration: 0.09, ease: "power2.out" }, 47.2);
+      tl.to("#cap-24", { opacity: 0, duration: 0.09, ease: "power2.in" }, 48.04);
+      tl.fromTo("#cap-25", { opacity: 0 }, { opacity: 1, duration: 0.09, ease: "power2.out" }, 48.19);
+      tl.to("#cap-25", { opacity: 0, duration: 0.09, ease: "power2.in" }, 49.27);
+      tl.fromTo("#cap-26", { opacity: 0 }, { opacity: 1, duration: 0.09, ease: "power2.out" }, 49.42);
+      tl.to("#cap-26", { opacity: 0, duration: 0.09, ease: "power2.in" }, 50.82);
+      tl.fromTo("#cap-27", { opacity: 0 }, { opacity: 1, duration: 0.09, ease: "power2.out" }, 51);
+      tl.to("#cap-27", { opacity: 0, duration: 0.09, ease: "power2.in" }, 52.06);
+      tl.fromTo("#cap-28", { opacity: 0 }, { opacity: 1, duration: 0.09, ease: "power2.out" }, 52.19);
+      tl.to("#cap-28", { opacity: 0, duration: 0.09, ease: "power2.in" }, 53.97);
+      tl.fromTo("#cap-29", { opacity: 0 }, { opacity: 1, duration: 0.09, ease: "power2.out" }, 54.1);
+      tl.to("#cap-29", { opacity: 0, duration: 0.09, ease: "power2.in" }, 56.15);
+      tl.fromTo("#cap-30", { opacity: 0 }, { opacity: 1, duration: 0.09, ease: "power2.out" }, 56.58);
+      tl.to("#cap-30", { opacity: 0, duration: 0.09, ease: "power2.in" }, 58.51);
+      tl.fromTo("#cap-31", { opacity: 0 }, { opacity: 1, duration: 0.09, ease: "power2.out" }, 58.78);
+      tl.to("#cap-31", { opacity: 0, duration: 0.09, ease: "power2.in" }, 60.68);
+      tl.fromTo("#cap-32", { opacity: 0 }, { opacity: 1, duration: 0.09, ease: "power2.out" }, 60.84);
+      tl.to("#cap-32", { opacity: 0, duration: 0.09, ease: "power2.in" }, 62.81);
+      tl.fromTo("#cap-33", { opacity: 0 }, { opacity: 1, duration: 0.09, ease: "power2.out" }, 62.94);
+      tl.to("#cap-33", { opacity: 0, duration: 0.09, ease: "power2.in" }, 64.01);
+      tl.fromTo("#cap-34", { opacity: 0 }, { opacity: 1, duration: 0.09, ease: "power2.out" }, 64.14);
+      tl.to("#cap-34", { opacity: 0, duration: 0.09, ease: "power2.in" }, 65.14);
+      tl.fromTo("#cap-35", { opacity: 0 }, { opacity: 1, duration: 0.09, ease: "power2.out" }, 67.38);
+      tl.to("#cap-35", { opacity: 0, duration: 0.09, ease: "power2.in" }, 69.4);
+      tl.fromTo("#cap-36", { opacity: 0 }, { opacity: 1, duration: 0.09, ease: "power2.out" }, 69.53);
+      tl.to("#cap-36", { opacity: 0, duration: 0.09, ease: "power2.in" }, 70.79);
+      tl.fromTo("#cap-37", { opacity: 0 }, { opacity: 1, duration: 0.09, ease: "power2.out" }, 70.92);
+      tl.to("#cap-37", { opacity: 0, duration: 0.09, ease: "power2.in" }, 72.18);
+      tl.fromTo("#cap-38", { opacity: 0 }, { opacity: 1, duration: 0.09, ease: "power2.out" }, 72.31);
+      tl.to("#cap-38", { opacity: 0, duration: 0.09, ease: "power2.in" }, 73.2);
+      tl.fromTo("#cap-39", { opacity: 0 }, { opacity: 1, duration: 0.09, ease: "power2.out" }, 74.64);
+      tl.to("#cap-39", { opacity: 0, duration: 0.09, ease: "power2.in" }, 76.67);
+      tl.fromTo("#cap-40", { opacity: 0 }, { opacity: 1, duration: 0.09, ease: "power2.out" }, 76.8);
+      tl.to("#cap-40", { opacity: 0, duration: 0.09, ease: "power2.in" }, 78.26);
+      window.__timelines["captions"] = tl;
+      tl.seek(0);
+    })();
+  </script>
+</template>

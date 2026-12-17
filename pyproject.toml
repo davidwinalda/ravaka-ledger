@@ -1,0 +1,19 @@
+[project]
+name = "ravaka-ledger"
+version = "0.1.0"
+description = "An append-only context ledger for always-on agents, built on SubQ Savant."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "David Winalda" }]
+dependencies = []
+
+[project.scripts]
+ravaka-ledger = "ravaka_ledger.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["ravaka_ledger"]

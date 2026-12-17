@@ -1,0 +1,495 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background-color: #e8e9e2;
+      color: #191b16;
+      font-family: "Montserrat", sans-serif;
+    }
+    #root .s1-bg {
+      position: absolute;
+      inset: 0;
+      background-color: #e8e9e2;
+      background-image: radial-gradient(rgba(25, 27, 22, 0.15) 1px, transparent 1.25px);
+      background-size: 6px 6px;
+    }
+    #root .s1-kicker {
+      position: absolute;
+      left: 96px;
+      top: 78px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 23px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      color: #191b16;
+    }
+    #root .s1-kicker span {
+      color: #2334b8;
+    }
+    #root .s1-rule {
+      position: absolute;
+      left: 96px;
+      top: 122px;
+      width: 1728px;
+      height: 2px;
+      background: #191b16;
+      transform-origin: left center;
+    }
+    #root .s1-h1 {
+      position: absolute;
+      left: 92px;
+      top: 154px;
+      font-size: 108px;
+      font-weight: 800;
+      line-height: 0.98;
+      letter-spacing: -0.045em;
+      white-space: nowrap;
+    }
+    #root .s1-h1 .blue {
+      color: #2334b8;
+    }
+    #root #s1-head-b {
+      opacity: 0;
+    }
+    #root .s1-para {
+      position: absolute;
+      left: 96px;
+      top: 406px;
+      width: 900px;
+      font-size: 33px;
+      font-weight: 500;
+      line-height: 1.46;
+      letter-spacing: -0.012em;
+      color: #2c2f26;
+    }
+    #root .s1-para strong {
+      display: block;
+      margin-top: 16px;
+      font-weight: 700;
+      color: #191b16;
+    }
+    #root #s1-pb {
+      opacity: 0;
+      font-size: 35px;
+    }
+    #root #s1-pb strong {
+      color: #b33723;
+    }
+    #root .s1-callout {
+      position: absolute;
+      left: 96px;
+      top: 604px;
+      width: 904px;
+      height: 136px;
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      padding: 0 30px;
+      background: #dfe3fb;
+      border: 2.5px solid #2334b8;
+    }
+    #root .s1-callout .col {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    #root .s1-callout .tag {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: #2334b8;
+    }
+    #root .s1-callout .val {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 40px;
+      font-weight: 600;
+      line-height: 1.1;
+      color: #191b16;
+    }
+    #root .s1-callout .val.big {
+      font-family: "Montserrat", sans-serif;
+      font-size: 50px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #2334b8;
+      line-height: 1;
+    }
+    #root .s1-callout .vrule {
+      width: 2px;
+      height: 76px;
+      background: rgba(35, 52, 184, 0.35);
+    }
+
+    /* archive column */
+    #root .s1-panel {
+      position: absolute;
+      left: 1124px;
+      top: 84px;
+      width: 700px;
+      height: 848px;
+      background: #f1f1ea;
+      border: 2px solid #191b16;
+      box-shadow: 10px 10px 0 rgba(25, 27, 22, 0.14);
+      overflow: hidden;
+    }
+    #root .s1-phead {
+      height: 62px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      border-bottom: 1.5px solid #191b16;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 22px;
+      font-weight: 600;
+    }
+    #root .s1-phead .cnt {
+      color: #2334b8;
+    }
+    #root #s1-count-b {
+      position: absolute;
+      right: 20px;
+      top: 18px;
+      opacity: 0;
+    }
+    #root .s1-rows {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 62px;
+      height: 750px;
+      padding: 0 14px;
+    }
+    #root .arc-row {
+      position: relative;
+      height: 30px;
+      padding: 0 8px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 20px;
+      line-height: 30px;
+      color: #4d5046;
+      white-space: nowrap;
+    }
+    #root .arc-row .code {
+      position: relative;
+      z-index: 1;
+    }
+    #root .arc-row .hl {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 2px;
+      height: 26px;
+      background: #cdd3f6;
+      border-left: 6px solid #2334b8;
+      transform-origin: left center;
+    }
+    #root #s1-ord-row {
+      color: #191b16;
+      font-weight: 600;
+    }
+    #root .s1-pfoot {
+      position: absolute;
+      left: 20px;
+      right: 20px;
+      bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 19px;
+      color: #5d6055;
+    }
+    #root .s1-summary {
+      position: absolute;
+      left: 26px;
+      right: 26px;
+      top: 104px;
+      bottom: 64px;
+      background: #f6f6ef;
+      border: 2px solid #191b16;
+      padding: 40px 38px;
+      opacity: 0;
+    }
+    #root .s1-summary .stag {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 21px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: #5d6055;
+    }
+    #root .s1-summary .stitle {
+      margin-top: 22px;
+      font-size: 44px;
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+    }
+    #root .s1-summary .sbody {
+      margin-top: 24px;
+      font-size: 28px;
+      font-weight: 500;
+      line-height: 1.4;
+      color: #4d5046;
+    }
+    #root .s1-summary .sbody b {
+      display: block;
+      margin-top: 12px;
+      color: #191b16;
+    }
+    #root .s1-gone {
+      position: absolute;
+      right: 30px;
+      bottom: 56px;
+      padding: 2px 24px 6px;
+      border: 7px solid #b33723;
+      color: #b33723;
+      font-size: 92px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      line-height: 1.1;
+      opacity: 0;
+    }
+    #root #s1-fall {
+      position: absolute;
+      left: 1330px;
+      top: 538px;
+      padding: 8px 20px 9px;
+      background: #2334b8;
+      color: #f4f4ed;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 23px;
+      font-weight: 600;
+      white-space: nowrap;
+      z-index: 6;
+      opacity: 0;
+    }
+    #root .s1-strip {
+      position: absolute;
+      left: 96px;
+      top: 822px;
+      height: 64px;
+      padding: 0 26px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: #2334b8;
+      color: #f4f4ed;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 24px;
+      font-weight: 600;
+      white-space: nowrap;
+      z-index: 5;
+    }
+    #root .s1-strip .dim {
+      opacity: 0.72;
+      font-weight: 400;
+    }
+    #root #s1-seam {
+      position: absolute;
+      inset: 0;
+      background-color: #2334b8;
+      background-image: radial-gradient(rgba(246, 246, 239, 0.1) 1px, transparent 1.25px);
+      background-size: 6px 6px;
+      z-index: 20;
+      opacity: 0;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s1-hook" data-width="1920" data-height="1080">
+    <div class="s1-bg"></div>
+
+    <div class="s1-kicker"><span>RAVAKA LEDGER</span> · A MEMORY TEST</div>
+    <div class="s1-rule" id="s1-rule"></div>
+
+    <div class="s1-h1" id="s1-head-a">
+      One row<br />out of <span class="blue">100,000.</span>
+    </div>
+    <div class="s1-h1" id="s1-head-b">
+      Forgotten<br />by <span class="blue">noon.</span>
+    </div>
+
+    <div class="s1-para" id="s1-pa">
+      An AI worker read 100,000 rows.
+      <strong>One row had the largest discount.</strong>
+    </div>
+
+    <div class="s1-para" id="s1-pb">
+      A summary kept the gist.
+      <strong>The one row that mattered is gone.</strong>
+    </div>
+
+    <div class="s1-callout" id="s1-callout">
+      <div class="col">
+        <div class="tag">THE ROW THAT MATTERED</div>
+        <div class="val">ORD-7777</div>
+      </div>
+      <div class="vrule"></div>
+      <div class="col">
+        <div class="tag">LARGEST DISCOUNT IN 100,000 ROWS</div>
+        <div class="val big">999.99</div>
+      </div>
+    </div>
+
+    <div class="s1-panel" id="s1-panel">
+      <div class="s1-phead">
+        <span>ARCHIVE.CSV</span>
+        <span class="cnt" id="s1-count-a">100,000 ROWS</span>
+        <span class="cnt" id="s1-count-b">SUMMARY VIEW</span>
+      </div>
+      <div class="s1-rows" id="s1-rows" data-layout-allow-overlap>
+        <div class="arc-row"><span class="code">ARC-49987,Customer 32,3,45.19,0.00</span></div>
+        <div class="arc-row"><span class="code">ARC-49988,Customer 33,4,45.56,0.50</span></div>
+        <div class="arc-row"><span class="code">ARC-49989,Customer 34,5,45.93,1.00</span></div>
+        <div class="arc-row"><span class="code">ARC-49990,Customer 35,1,46.30,1.50</span></div>
+        <div class="arc-row"><span class="code">ARC-49991,Customer 36,2,46.67,2.00</span></div>
+        <div class="arc-row"><span class="code">ARC-49992,Customer 37,3,47.04,2.50</span></div>
+        <div class="arc-row"><span class="code">ARC-49993,Customer 38,4,47.41,3.00</span></div>
+        <div class="arc-row"><span class="code">ARC-49994,Customer 39,5,47.78,0.00</span></div>
+        <div class="arc-row"><span class="code">ARC-49995,Customer 40,1,48.15,0.50</span></div>
+        <div class="arc-row"><span class="code">ARC-49996,Customer 41,2,48.52,1.00</span></div>
+        <div class="arc-row"><span class="code">ARC-49997,Customer 42,3,48.89,1.50</span></div>
+        <div class="arc-row"><span class="code">ARC-49998,Customer 43,4,49.26,2.00</span></div>
+        <div class="arc-row"><span class="code">ARC-49999,Customer 44,5,49.63,2.50</span></div>
+        <div class="arc-row" id="s1-ord-row">
+          <span class="hl" id="s1-ord-hl"></span>
+          <span class="code">ORD-7777,Special Customer,7,123.45,999.99</span>
+        </div>
+        <div class="arc-row"><span class="code">ARC-50001,Customer 46,2,0.37,0.00</span></div>
+        <div class="arc-row"><span class="code">ARC-50002,Customer 47,3,0.74,0.50</span></div>
+        <div class="arc-row"><span class="code">ARC-50003,Customer 48,4,1.11,1.00</span></div>
+        <div class="arc-row"><span class="code">ARC-50004,Customer 49,5,1.48,1.50</span></div>
+        <div class="arc-row"><span class="code">ARC-50005,Customer 50,1,1.85,2.00</span></div>
+        <div class="arc-row"><span class="code">ARC-50006,Customer 51,2,2.22,2.50</span></div>
+        <div class="arc-row"><span class="code">ARC-50007,Customer 52,3,2.59,3.00</span></div>
+        <div class="arc-row"><span class="code">ARC-50008,Customer 53,4,2.96,0.00</span></div>
+        <div class="arc-row"><span class="code">ARC-50009,Customer 54,5,3.33,0.50</span></div>
+        <div class="arc-row"><span class="code">ARC-50010,Customer 55,1,3.70,1.00</span></div>
+        <div class="arc-row"><span class="code">ARC-50011,Customer 56,2,4.07,1.50</span></div>
+      </div>
+      <div class="s1-pfoot" id="s1-pfoot">
+        <span>lines 49,988–50,012</span>
+        <span>E000009 · archive.csv</span>
+      </div>
+
+      <div class="s1-summary" id="s1-summary">
+        <div class="stag">SUMMARY VIEW</div>
+        <div class="stitle">A short summary replaced the table.</div>
+        <div class="sbody">
+          The gist stayed.
+          <b>99,999 rows did not.</b>
+        </div>
+        <div class="s1-gone" id="s1-gone">GONE</div>
+      </div>
+    </div>
+
+    <div id="s1-fall" data-layout-ignore>ORD-7777 · 999.99</div>
+
+    <div class="s1-strip" id="s1-strip">
+      <span>E000001</span>
+      <span class="dim">OBSERVATION · workspace snapshot · 1 line</span>
+    </div>
+
+    <div id="s1-seam"></div>
+  </div>
+
+  <script>
+    (() => {
+      const raw = gsap.timeline(); // unpaused child; exported wrapper owns pause/seek
+      // Global 1.2x slower pace (69.0 s → 82.8 s cut).
+      raw.timeScale(1 / 1.2);
+
+      // The row that mattered lights up at frame 0.
+      raw.fromTo(
+        "#s1-ord-hl",
+        { scaleX: 0 },
+        { scaleX: 1, duration: 0.45, ease: "power4.out" },
+        0.12,
+      );
+      raw.fromTo(
+        "#s1-callout",
+        { clipPath: "inset(0% 100% 0% 0%)" },
+        { clipPath: "inset(0% 0% 0% 0%)", duration: 0.42, ease: "power4.out" },
+        0.62,
+      );
+      raw.fromTo(
+        "#s1-rule",
+        { scaleX: 0 },
+        { scaleX: 1, duration: 0.5, ease: "power4.out" },
+        0.04,
+      );
+
+      // The archive collapses into a summary; ORD-7777 falls out of frame.
+      raw.to(
+        "#s1-rows .arc-row",
+        {
+          y: (i) => (13 - i) * 30,
+          opacity: 0,
+          duration: 0.42,
+          ease: "power2.inOut",
+          stagger: { each: 0.014, from: "edges" },
+        },
+        1.78,
+      );
+      raw.to("#s1-rows .arc-row", { opacity: 0, duration: 0.01, stagger: 0.001 }, 2.24);
+      raw.to("#s1-count-a", { opacity: 0, duration: 0.18, ease: "power1.out" }, 2.2);
+      raw.to("#s1-count-b", { opacity: 1, duration: 0.18, ease: "power1.out" }, 2.36);
+      raw.fromTo(
+        "#s1-summary",
+        { opacity: 0, y: 22 },
+        { opacity: 1, y: 0, duration: 0.42, ease: "power4.out" },
+        2.3,
+      );
+      raw.set("#s1-fall", { opacity: 1, scale: 0.86 }, 2.42);
+      raw.to("#s1-fall", { scale: 1, duration: 0.2, ease: "power2.out" }, 2.42);
+      raw.to(
+        "#s1-fall",
+        { y: 560, rotation: 24, opacity: 0, duration: 0.85, ease: "power3.in" },
+        2.66,
+      );
+      raw.fromTo(
+        "#s1-gone",
+        { opacity: 0, scale: 1.5, rotation: -10 },
+        { opacity: 1, scale: 1, rotation: -6, duration: 0.24, ease: "power3.in" },
+        3.94,
+      );
+
+      // Headline and copy swap: forgotten by noon.
+      raw.to("#s1-head-a", { y: -36, opacity: 0, duration: 0.22, ease: "power2.in" }, 3.98);
+      raw.to("#s1-pa", { y: -22, opacity: 0, duration: 0.2, ease: "power2.in" }, 3.96);
+      raw.to("#s1-callout", { y: -18, opacity: 0, duration: 0.2, ease: "power2.in" }, 3.96);
+      raw.fromTo(
+        "#s1-head-b",
+        { opacity: 0, y: 46 },
+        { opacity: 1, y: 0, duration: 0.42, ease: "power4.out" },
+        4.12,
+      );
+      raw.to("#s1-pb", { opacity: 1, duration: 0.3, ease: "power2.out" }, 4.28);
+
+      // Blue ledger strip enters, then becomes the next world.
+      raw.fromTo(
+        "#s1-strip",
+        { x: -900 },
+        { x: 0, duration: 0.38, ease: "power4.out" },
+        5.8,
+      );
+      raw.set("#s1-seam", { opacity: 1 }, 6.12);
+      raw.fromTo(
+        "#s1-seam",
+        { clipPath: "inset(822px 1284px 194px 96px)" },
+        { clipPath: "inset(0px 0px 0px 0px)", duration: 0.36, ease: "power3.inOut" },
+        6.12,
+      );
+
+      // Export a wrapper timeline: external seeks are given real 82.8 s cut time,
+      // and this wrapper runs the authored tweens through raw's 1/1.2 timeScale.
+      const tl = gsap.timeline({ paused: true });
+      tl.add(raw);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s1-hook"] = tl;
+      tl.seek(0);
+    })();
+  </script>
+</template>

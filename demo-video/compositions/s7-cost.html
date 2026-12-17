@@ -1,0 +1,359 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background-color: #15170f;
+      color: #eceee4;
+      font-family: "Montserrat", sans-serif;
+    }
+    #root .s7-grain {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(236, 238, 228, 0.06) 1px, transparent 1.25px);
+      background-size: 6px 6px;
+    }
+    #root .s7-head {
+      position: absolute;
+      left: 92px;
+      top: 76px;
+      width: 1000px;
+      font-size: 94px;
+      font-weight: 800;
+      line-height: 1.02;
+      letter-spacing: -0.04em;
+      white-space: nowrap;
+    }
+    #root .s7-head .acc {
+      color: #8f9bff;
+    }
+    #root #s7-head-b {
+      opacity: 0;
+    }
+    #root .s7-sub {
+      position: absolute;
+      left: 98px;
+      top: 208px;
+      font-size: 42px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #a4a795;
+      white-space: nowrap;
+    }
+    #root .s7-chart {
+      position: absolute;
+      left: 110px;
+      top: 350px;
+      width: 1000px;
+      height: 600px;
+    }
+    #root .s7-ctitle {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: #a4a795;
+      white-space: nowrap;
+    }
+    #root .s7-bars {
+      position: absolute;
+      left: 0;
+      top: 92px;
+      width: 944px;
+      height: 380px;
+    }
+    #root .s7-col {
+      position: absolute;
+      top: 0;
+      width: 104px;
+      height: 380px;
+      transform-origin: 50% 100%;
+    }
+    #root .s7-bar-fill {
+      position: absolute;
+      inset: 0;
+    }
+    #root #s7-bar-1 .s7-bar-fill {
+      background: #eceee4;
+    }
+    #root .s7-col.outline .s7-bar-fill {
+      background: #1d2016;
+    }
+    #root .s7-col svg {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 104px;
+      height: 380px;
+      overflow: visible;
+    }
+    #root .s7-col svg rect {
+      fill: none;
+      stroke: #eceee4;
+      stroke-width: 2.5;
+    }
+    #root .s7-cap {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 104px;
+      height: 6px;
+      background: #8f9bff;
+      opacity: 0;
+    }
+    #root .s7-tick {
+      position: absolute;
+      top: 388px;
+      width: 104px;
+      text-align: center;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 20px;
+      font-weight: 600;
+      color: #a4a795;
+      white-space: nowrap;
+    }
+    #root .s7-baseline {
+      position: absolute;
+      left: 0;
+      top: 472px;
+      width: 944px;
+      height: 2px;
+      background: #3a3f2c;
+    }
+    #root .s7-legend {
+      position: absolute;
+      left: 0;
+      top: 528px;
+      display: flex;
+      gap: 34px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 17.5px;
+      font-weight: 600;
+      color: #a4a795;
+      white-space: nowrap;
+    }
+    #root .s7-legend .sw {
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      margin-right: 8px;
+      vertical-align: -2px;
+    }
+    #root .s7-legend .sw.a {
+      background: #eceee4;
+    }
+    #root .s7-legend .sw.b {
+      border: 2px solid #eceee4;
+      border-top: 5px solid #8f9bff;
+    }
+    #root .s7-foot {
+      position: absolute;
+      left: 110px;
+      top: 916px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 21px;
+      font-weight: 600;
+      color: #a4a795;
+      white-space: nowrap;
+    }
+    #root .s7-foot b {
+      color: #eceee4;
+    }
+
+    /* right readout */
+    #root #s7-right {
+      position: absolute;
+      left: 1216px;
+      top: 388px;
+      width: 610px;
+    }
+    #root .s7-rlabel {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: #8f9bff;
+      white-space: nowrap;
+    }
+    #root #s7-big {
+      margin-top: 10px;
+      font-size: 208px;
+      font-weight: 800;
+      line-height: 0.94;
+      letter-spacing: -0.055em;
+      color: #8f9bff;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    #root .s7-rline {
+      margin-top: 26px;
+      font-size: 29px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: #eceee4;
+      white-space: nowrap;
+    }
+    #root .s7-rnums {
+      margin-top: 16px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 21px;
+      font-weight: 600;
+      line-height: 1.55;
+      color: #a4a795;
+      white-space: nowrap;
+    }
+    #root .s7-rnums b {
+      color: #eceee4;
+    }
+
+    /* ultramarine flood from the winning bar */
+    #root #s7-flood {
+      position: absolute;
+      inset: 0;
+      z-index: 30;
+      background-color: #2334b8;
+      opacity: 0;
+    }
+    #root #s7-flood .grain {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(246, 246, 239, 0.08) 1px, transparent 1.25px);
+      background-size: 6px 6px;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s7-cost" data-width="1920" data-height="1080">
+    <div class="s7-grain"></div>
+
+    <div class="s7-head" id="s7-head-a">Sounds expensive?</div>
+    <div class="s7-sub" id="s7-sub-a">1.9M tokens per request.</div>
+    <div class="s7-head" id="s7-head-b">One full read.<br /><span class="acc">86%</span> from cache.</div>
+
+    <div class="s7-chart">
+      <div class="s7-ctitle">WHAT ONE SESSION SENT · TURN BY TURN</div>
+      <div class="s7-bars" id="s7-bars"></div>
+      <div class="s7-baseline"></div>
+      <div class="s7-legend">
+        <span><span class="sw a"></span>TURN 1 · read in full, 1,903,189 tokens</span>
+        <span><span class="sw b"></span>TURNS 2–7 · served from cache + tiny new tokens</span>
+      </div>
+    </div>
+
+    <div class="s7-foot" id="s7-foot">
+      Uncached over the whole task: <b>1,905,851</b> tokens = one full read + <b>2,662</b> new
+    </div>
+
+    <div id="s7-right">
+      <div class="s7-rlabel">FROM CACHE</div>
+      <div id="s7-big">0%</div>
+      <div class="s7-rline">of all tokens read, turn by turn</div>
+      <div class="s7-rnums"><b>11,424,128</b> tokens from cache<br />of <b>13,329,979</b> sent across 7 turns</div>
+    </div>
+
+    <div id="s7-flood">
+      <div class="grain"></div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      // Turn-by-turn prompt tokens (measured usage.prompt_tokens) and cached tokens.
+      const TURNS = [
+        { t: "TURN 1", prompt: 1903189, cached: 0 },
+        { t: "TURN 2", prompt: 1903454, cached: 1903104 },
+        { t: "TURN 3", prompt: 1903964, cached: 1903360 },
+        { t: "TURN 4", prompt: 1904367, cached: 1903872 },
+        { t: "TURN 5", prompt: 1904713, cached: 1904256 },
+        { t: "TURN 6", prompt: 1905014, cached: 1904640 },
+        { t: "TURN 7", prompt: 1905278, cached: 1904896 },
+      ];
+      const PITCH = 140;
+      const barsEl = document.getElementById("s7-bars");
+      barsEl.innerHTML = TURNS.map((turn, i) => {
+        const x = i * PITCH;
+        if (i === 0) {
+          return `<div class="s7-col" id="s7-bar-1" style="left:${x}px"><div class="s7-bar-fill"></div></div><div class="s7-tick" style="left:${x}px">${turn.t}</div>`;
+        }
+        return (
+          `<div class="s7-col outline" style="left:${x}px">` +
+          `<div class="s7-bar-fill"></div>` +
+          `<svg viewBox="0 0 104 380" aria-hidden="true"><rect class="s7-outline" x="1.5" y="1.5" width="101" height="377" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" /></svg>` +
+          `<div class="s7-cap"></div>` +
+          `</div><div class="s7-tick" style="left:${x}px">${turn.t}</div>`
+        );
+      }).join("");
+
+      const bigEl = document.getElementById("s7-big");
+      const cache = { v: 0 };
+      const flood = document.getElementById("s7-flood");
+
+      // Bar 7 sits at x 950..1054, y 442..822 in frame space.
+      const FLOOD_FROM = "inset(442px 866px 258px 950px)";
+      const FLOOD_TO = "inset(0px 0px 0px 0px)";
+      flood.style.clipPath = FLOOD_FROM;
+
+      const raw = gsap.timeline(); // unpaused child; exported wrapper owns pause/seek
+      // Global 1.2x slower pace (69.0 s → 82.8 s cut).
+      raw.timeScale(1 / 1.2);
+
+      // 0.05–0.4: headline A whips in from the right (previous ink scene whipped left).
+      raw.fromTo("#s7-head-a", { opacity: 0, x: 130 }, { opacity: 1, x: 0, duration: 0.42, ease: "power4.out" }, 0.04);
+      raw.fromTo("#s7-sub-a", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.38, ease: "power4.out" }, 0.16);
+
+      // Seven bars rise; turn 1 is solid (a whole read), turns 2–7 start empty.
+      raw.fromTo(".s7-ctitle", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 0.22);
+      raw.fromTo(".s7-col", { scaleY: 0 }, { scaleY: 1, duration: 0.6, ease: "power4.out", stagger: 0.065 }, 0.34);
+      raw.fromTo(".s7-tick", { opacity: 0 }, { opacity: 1, duration: 0.24, ease: "power2.out", stagger: 0.065 }, 0.42);
+      raw.fromTo(".s7-baseline", { scaleX: 0, transformOrigin: "left center" }, { scaleX: 1, duration: 0.6, ease: "power4.out" }, 0.34);
+      raw.fromTo(".s7-legend", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 0.72);
+
+      // 2.2–2.6: headline swaps to the answer.
+      raw.to("#s7-head-a", { opacity: 0, y: -30, duration: 0.22, ease: "power3.in" }, 2.18);
+      raw.to("#s7-sub-a", { opacity: 0, y: -16, duration: 0.2, ease: "power3.in" }, 2.16);
+      raw.fromTo("#s7-head-b", { opacity: 0, y: 44 }, { opacity: 1, y: 0, duration: 0.48, ease: "power4.out" }, 2.3);
+
+      // 2.3–3.4: turns 2–7 fill as cached outlines; a tiny bright cap (new tokens) lands on each.
+      raw.fromTo(
+        ".s7-outline",
+        { strokeDashoffset: 1 },
+        { strokeDashoffset: 0, duration: 0.52, ease: "power2.out", stagger: 0.11 },
+        2.32,
+      );
+      raw.fromTo(
+        ".s7-cap",
+        { opacity: 0, y: -14 },
+        { opacity: 1, y: 0, duration: 0.26, ease: "power4.out", stagger: 0.11 },
+        2.5,
+      );
+
+      // Right readout: 86% counts up 2.9–4.05.
+      raw.fromTo("#s7-right", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.42, ease: "power4.out" }, 2.46);
+      raw.to(
+        cache,
+        {
+          v: 86,
+          duration: 1.15,
+          ease: "power2.out",
+          onUpdate: () => {
+            bigEl.textContent = Math.round(cache.v) + "%";
+          },
+        },
+        2.9,
+      );
+      raw.fromTo("#s7-foot", { opacity: 0 }, { opacity: 1, duration: 0.36, ease: "power2.out" }, 3.7);
+
+      // 5.42–5.9: the winning bar floods ultramarine.
+      raw.set(flood, { opacity: 1 }, 5.42);
+      raw.fromTo(flood, { clipPath: FLOOD_FROM }, { clipPath: FLOOD_TO, duration: 0.48, ease: "power3.inOut" }, 5.42);
+
+      // Export a wrapper timeline: external seeks are given real 82.8 s cut time,
+      // and this wrapper runs the authored tweens through raw's 1/1.2 timeScale.
+      const tl = gsap.timeline({ paused: true });
+      tl.add(raw);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s7-cost"] = tl;
+      tl.seek(0);
+    })();
+  </script>
+</template>

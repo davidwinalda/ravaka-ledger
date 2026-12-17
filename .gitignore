@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.env
+.env.*
+.DS_Store
+
+# Local runs (ledgers, copied demo workspaces, reports)
+runs/
+
+# Read-only snapshots of private projects used as reference
+reference/

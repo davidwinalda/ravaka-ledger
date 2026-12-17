@@ -1,0 +1,471 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background-color: #e8e9e2;
+      color: #191b16;
+      font-family: "Montserrat", sans-serif;
+    }
+    #root .s4-grain {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(25, 27, 22, 0.15) 1px, transparent 1.25px);
+      background-size: 6px 6px;
+    }
+    #root #s4-blue {
+      position: absolute;
+      inset: 0;
+      background-color: #2334b8;
+      z-index: 2;
+    }
+    #root #s4-sheet {
+      position: absolute;
+      inset: 0;
+      background-color: #e8e9e2;
+      z-index: 4;
+      overflow: hidden;
+    }
+    #root .s4-stage {
+      position: absolute;
+      inset: 0;
+      transform-origin: 50% 50%;
+    }
+    #root .s4-kicker {
+      position: absolute;
+      left: 98px;
+      top: 74px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 23px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+    }
+    #root .s4-kicker .tick {
+      width: 22px;
+      height: 22px;
+      background: #2334b8;
+    }
+    #root .s4-kicker-sub {
+      position: absolute;
+      right: 98px;
+      top: 76px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 21px;
+      font-weight: 600;
+      color: #5d6055;
+    }
+
+    /* claim card */
+    #root .s4-claim {
+      position: absolute;
+      left: 96px;
+      top: 150px;
+      width: 764px;
+      height: 500px;
+      background: #f1f1ea;
+      border: 2px solid #191b16;
+      box-shadow: 9px 9px 0 rgba(25, 27, 22, 0.14);
+    }
+    #root .claim-tag {
+      position: absolute;
+      left: 34px;
+      top: 28px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: #5d6055;
+    }
+    #root .claim-quote {
+      position: absolute;
+      left: 32px;
+      top: 66px;
+      width: 700px;
+      font-size: 45px;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.028em;
+    }
+    #root .claim-quote .num {
+      color: #2334b8;
+    }
+    #root .claim-rule {
+      position: absolute;
+      left: 34px;
+      right: 34px;
+      top: 304px;
+      height: 2px;
+      background: #191b16;
+    }
+    #root .claim-reclabel {
+      position: absolute;
+      left: 34px;
+      top: 320px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: #5d6055;
+    }
+    #root #s4-chip {
+      position: absolute;
+      left: 34px;
+      top: 352px;
+      padding: 6px 20px 8px;
+      border: 3px dashed #2334b8;
+      background: #eef0fc;
+      color: #2334b8;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 40px;
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+    }
+    #root .claim-note {
+      position: absolute;
+      left: 34px;
+      top: 446px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 20px;
+      font-weight: 600;
+      color: #5d6055;
+      white-space: nowrap;
+    }
+
+    /* ledger page */
+    #root .s4-page {
+      position: absolute;
+      left: 900px;
+      top: 150px;
+      width: 924px;
+      height: 700px;
+      background: #f1f1ea;
+      border: 2px solid #191b16;
+      box-shadow: 9px 9px 0 rgba(25, 27, 22, 0.14);
+      overflow: hidden;
+    }
+    #root .page-head {
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      border-bottom: 1.5px solid #191b16;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 22px;
+      font-weight: 600;
+    }
+    #root .page-head .b {
+      color: #2334b8;
+    }
+    #root .page-rows {
+      position: relative;
+      padding-top: 22px;
+    }
+    #root .page-row {
+      position: relative;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 23px;
+      white-space: nowrap;
+      color: #2c2f26;
+    }
+    #root .page-row .no {
+      position: relative;
+      z-index: 1;
+      width: 116px;
+      padding-right: 18px;
+      text-align: right;
+      color: #40433a;
+      flex: none;
+    }
+    #root .page-row .code {
+      position: relative;
+      z-index: 1;
+    }
+    #root #s4-hl {
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      top: 172px;
+      height: 50px;
+      background: #cdd3f6;
+      border-left: 8px solid #2334b8;
+      transform-origin: left center;
+      z-index: 0;
+    }
+    #root #s4-target {
+      color: #191b16;
+      font-weight: 600;
+    }
+    #root #s4-stamp {
+      position: absolute;
+      right: 34px;
+      bottom: 16px;
+      z-index: 3;
+      padding: 0 22px 6px;
+      border: 6px solid #2334b8;
+      background: #f1f1ea;
+      color: #2334b8;
+      opacity: 0;
+    }
+    #root #s4-stamp .big {
+      font-size: 62px;
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+    #root #s4-stamp .small {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 21px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      padding-bottom: 4px;
+    }
+
+    /* cursor */
+    #root #s4-cursor {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 46px;
+      height: 54px;
+      z-index: 8;
+      opacity: 0;
+    }
+
+    /* real evidence screenshot + right column */
+    #root #s4-evidence {
+      position: absolute;
+      left: 96px;
+      top: 64px;
+      width: 1350px;
+      height: 900px;
+      border: 2px solid #191b16;
+      box-shadow: 10px 10px 0 rgba(25, 27, 22, 0.16);
+      background: #f1f1ea;
+      opacity: 0;
+    }
+    #root #s4-evidence img {
+      display: block;
+      width: 1350px;
+      height: 900px;
+    }
+    #root #s4-side {
+      position: absolute;
+      left: 1492px;
+      top: 64px;
+      width: 372px;
+      height: 900px;
+    }
+    #root #s4-final {
+      position: absolute;
+      left: 0;
+      top: 34px;
+      width: 372px;
+      font-size: 42px;
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      opacity: 0;
+    }
+    #root #s4-final .blue {
+      color: #2334b8;
+    }
+    #root #s4-final .sub {
+      display: block;
+      margin-top: 16px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 19px;
+      font-weight: 600;
+      line-height: 1.4;
+      letter-spacing: 0.02em;
+      color: #5d6055;
+    }
+    #root #s4-reject {
+      position: absolute;
+      left: 0;
+      top: 430px;
+      width: 372px;
+      padding: 18px 22px 20px;
+      background: #f8ece8;
+      border: 3px solid #b33723;
+      box-shadow: 7px 7px 0 rgba(179, 55, 35, 0.2);
+      color: #b33723;
+      font-family: "IBM Plex Mono", monospace;
+      opacity: 0;
+    }
+    #root #s4-reject .r1 {
+      font-size: 34px;
+      font-weight: 600;
+      line-height: 1.15;
+    }
+    #root #s4-reject .r2 {
+      margin-top: 8px;
+      font-size: 36px;
+      font-weight: 600;
+      line-height: 1.12;
+    }
+    #root #s4-reject .r3 {
+      margin-top: 10px;
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 1.3;
+      color: #7d2a1b;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s4-receipts" data-width="1920" data-height="1080">
+    <div class="s4-grain"></div>
+    <div id="s4-blue"><div class="s4-grain" style="background-image: radial-gradient(rgba(246, 246, 239, 0.1) 1px, transparent 1.25px)"></div></div>
+
+    <div id="s4-sheet">
+      <div class="s4-grain"></div>
+
+      <div class="s4-stage" id="s4-stage">
+        <div class="s4-kicker"><span class="tick"></span>CLAIMS WITH PROOF</div>
+        <div class="s4-kicker-sub">Every closing claim carries a receipt like this.</div>
+
+        <div class="s4-claim" id="s4-claim">
+          <div class="claim-tag">CLOSING CLAIM · CHECKS OUT</div>
+          <div class="claim-quote">
+            “ORD-7777 has the largest discount: <span class="num">999.99</span>.”
+          </div>
+          <div class="claim-rule"></div>
+          <div class="claim-reclabel">RECEIPT</div>
+          <div id="s4-chip">E000009:L50001</div>
+          <div class="claim-note">→ notebook event E000009 · data/archive.csv · line 50,001</div>
+        </div>
+
+        <div class="s4-page" id="s4-page">
+          <div class="page-head">
+            <span><span class="b">E000009</span> · data/archive.csv</span>
+            <span>100,001 lines · verbatim</span>
+          </div>
+          <div class="page-rows" id="s4-rows">
+            <div id="s4-hl"></div>
+          </div>
+          <div id="s4-stamp">
+            <div class="big">RESOLVES</div>
+            <div class="small">E000009 · line 50,001 · ORD-7777</div>
+          </div>
+        </div>
+
+        <svg id="s4-cursor" viewBox="0 0 23 27" aria-hidden="true">
+          <path d="M2 2 L2 21.5 L7.4 16.6 L10.9 24.6 L14.4 23 L10.9 15.2 L17.8 15.2 Z" fill="#191b16" stroke="#f6f6ef" stroke-width="1.6" stroke-linejoin="round" />
+        </svg>
+      </div>
+
+      <div id="s4-evidence">
+        <img src="assets/ui/run-evidence.png" alt="Ravaka Ledger Evidence tab: five closing claims, each with a RESOLVES badge and the exact quoted line" />
+      </div>
+
+      <div id="s4-side">
+        <div id="s4-final">5 of 5 closing claims point to <span class="blue">a real line.</span><span class="sub">EVIDENCE TAB · REAL 1M-TOKEN SESSION</span></div>
+        <div id="s4-reject">
+          <div class="r1">E000099:L12</div>
+          <div class="r2">→ REJECTED</div>
+          <div class="r3">no such event or line in the notebook</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      // Real archive.csv lines 49,998–50,006 (line 50,001 is ORD-7777).
+      const LINES = [
+        [49998, "ARC-49997,Customer 42,3,48.89,1.50"],
+        [49999, "ARC-49998,Customer 43,4,49.26,2.00"],
+        [50000, "ARC-49999,Customer 44,5,49.63,2.50"],
+        [50001, "ORD-7777,Special Customer,7,123.45,999.99"],
+        [50002, "ARC-50001,Customer 46,2,0.37,0.00"],
+        [50003, "ARC-50002,Customer 47,3,0.74,0.50"],
+        [50004, "ARC-50003,Customer 48,4,1.11,1.00"],
+        [50005, "ARC-50004,Customer 49,5,1.48,1.50"],
+        [50006, "ARC-50005,Customer 50,1,1.85,2.00"],
+      ];
+      const rowsEl = document.getElementById("s4-rows");
+      rowsEl.insertAdjacentHTML(
+        "beforeend",
+        LINES.map(
+          ([no, code]) =>
+            `<div class="page-row"${no === 50001 ? ' id="s4-target"' : ""}><span class="no">${no.toLocaleString("en-US")}</span><span class="code">${code}</span></div>`,
+        ).join(""),
+      );
+
+      const raw = gsap.timeline(); // unpaused child; exported wrapper owns pause/seek
+      // Global 1.2x slower pace (69.0 s → 82.8 s cut).
+      raw.timeScale(1 / 1.2);
+
+      // Blue → paper sheet slides up.
+      raw.fromTo("#s4-sheet", { yPercent: 100 }, { yPercent: 0, duration: 0.46, ease: "power4.out" }, 0);
+
+      // Claim card and ledger page settle in.
+      raw.fromTo("#s4-stage .s4-kicker", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.34, ease: "power4.out" }, 0.34);
+      raw.fromTo("#s4-stage .s4-kicker-sub", { opacity: 0 }, { opacity: 1, duration: 0.34, ease: "power2.out" }, 0.42);
+      raw.fromTo("#s4-claim", { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.46, ease: "power4.out" }, 0.34);
+      raw.fromTo("#s4-page", { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.46, ease: "power4.out" }, 0.44);
+      raw.fromTo("#s4-chip", { scale: 0.86, transformOrigin: "left center" }, { scale: 1, duration: 0.36, ease: "power4.out" }, 0.95);
+      raw.fromTo(".page-row", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "power1.out", stagger: 0.028 }, 0.72);
+
+      // Highlight bar starts closed until the receipt is clicked.
+      raw.set("#s4-hl", { scaleX: 0 }, 0);
+
+      // Cursor glides to the receipt chip (4.38–5.14).
+      raw.fromTo("#s4-cursor", { x: 690, y: 790, opacity: 0 }, { opacity: 1, duration: 0.16, ease: "power1.out" }, 4.33);
+      raw.to("#s4-cursor", { x: 436, y: 556, duration: 0.76, ease: "power2.inOut" }, 4.38);
+      raw.fromTo("#s4-cursor", { scale: 1, transformOrigin: "6px 4px" }, { scale: 0.82, duration: 0.07, ease: "power2.in" }, 5.21);
+      raw.to("#s4-cursor", { scale: 1, duration: 0.12, ease: "power2.out" }, 5.28);
+      raw.to("#s4-cursor", { opacity: 0, duration: 0.2, ease: "power1.out" }, 5.8);
+
+      // Click → line 50,001 wipes ultramarine (5.3–5.64), stamp lands (5.88).
+      raw.to("#s4-chip", { scale: 0.95, duration: 0.06, ease: "power2.in" }, 5.23);
+      raw.to("#s4-chip", { scale: 1, duration: 0.14, ease: "power2.out" }, 5.3);
+      raw.to("#s4-hl", { scaleX: 1, duration: 0.34, ease: "power4.out" }, 5.3);
+      raw.fromTo("#s4-target", { color: "#191b16" }, { color: "#2334b8", duration: 0.2, ease: "power1.out" }, 5.5);
+      raw.fromTo(
+        "#s4-stamp",
+        { opacity: 0, scale: 1.5, rotation: -9, transformOrigin: "50% 50%" },
+        { opacity: 1, scale: 1, rotation: -3.5, duration: 0.22, ease: "power3.in" },
+        5.88,
+      );
+      raw.to("#s4-stamp", { scale: 1.04, duration: 0.05, ease: "power1.out" }, 6.1);
+      raw.to("#s4-stamp", { scale: 1, duration: 0.08, ease: "power1.inOut" }, 6.15);
+
+      // 7.45: paper stage slides away; the real Evidence tab covers the frame.
+      raw.to("#s4-stage", { opacity: 0, x: -180, scale: 0.95, duration: 0.38, ease: "power3.in" }, 7.45);
+      raw.set("#s4-evidence", { opacity: 1 }, 7.36);
+      raw.fromTo("#s4-evidence", { x: 1500 }, { x: 0, duration: 0.5, ease: "power4.out" }, 7.36);
+      raw.fromTo("#s4-side", { opacity: 0, x: 70 }, { opacity: 1, x: 0, duration: 0.4, ease: "power4.out" }, 7.66);
+
+      // Red rule slip lands 8.15 (hit at 8.3); final label lands 8.95.
+      raw.fromTo(
+        "#s4-reject",
+        { opacity: 0, scale: 1.5, rotation: -9, transformOrigin: "50% 50%" },
+        { opacity: 1, scale: 1, rotation: -2.5, duration: 0.24, ease: "power3.in" },
+        8.12,
+      );
+      raw.to("#s4-reject", { scale: 1.04, duration: 0.05, ease: "power1.out" }, 8.36);
+      raw.to("#s4-reject", { scale: 1, duration: 0.08, ease: "power1.inOut" }, 8.41);
+      raw.fromTo("#s4-final", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.4, ease: "power4.out" }, 8.34);
+
+      // Export a wrapper timeline: external seeks are given real 82.8 s cut time,
+      // and this wrapper runs the authored tweens through raw's 1/1.2 timeScale.
+      const tl = gsap.timeline({ paused: true });
+      tl.add(raw);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s4-receipts"] = tl;
+      tl.seek(0);
+    })();
+  </script>
+</template>

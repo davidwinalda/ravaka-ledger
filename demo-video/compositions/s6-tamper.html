@@ -1,0 +1,352 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background-color: #15170f;
+      color: #eceee4;
+      font-family: "Montserrat", sans-serif;
+    }
+    #root .s6-grain {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(236, 238, 228, 0.06) 1px, transparent 1.25px);
+      background-size: 6px 6px;
+    }
+    #root .s6-h {
+      position: absolute;
+      left: 96px;
+      top: 86px;
+      font-size: 94px;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      color: #eceee4;
+      white-space: nowrap;
+    }
+    #root #s6-sub {
+      position: absolute;
+      left: 98px;
+      top: 202px;
+      font-size: 33px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: #a4a795;
+      white-space: nowrap;
+    }
+
+    /* E000006 card */
+    #root #s6-card {
+      position: absolute;
+      left: 96px;
+      top: 292px;
+      width: 920px;
+      height: 448px;
+      background: #1c1f15;
+      border: 1.5px solid #3a3f2c;
+      overflow: hidden;
+    }
+    #root .s6-chead {
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      border-bottom: 1.5px solid #3a3f2c;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 21px;
+      font-weight: 600;
+      color: #a4a795;
+      white-space: nowrap;
+    }
+    #root .s6-chead .id {
+      color: #8f9bff;
+    }
+    #root .s6-lines {
+      padding-top: 8px;
+    }
+    #root .s6-line {
+      position: relative;
+      display: flex;
+      align-items: center;
+      height: 44px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 18.5px;
+      line-height: 44px;
+      color: #d5d8c8;
+      white-space: pre;
+    }
+    #root .s6-line .no {
+      flex: none;
+      width: 34px;
+      margin-right: 18px;
+      padding-left: 24px;
+      text-align: right;
+      color: #8b917b;
+    }
+    #root .s6-line .code {
+      position: relative;
+      z-index: 1;
+    }
+    #root #s6-retry {
+      color: #eceee4;
+    }
+    #root .s6-num {
+      position: relative;
+      display: inline-block;
+      width: 2.1ch;
+      text-align: center;
+    }
+    #root #s6-37,
+    #root #s6-99 {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      text-align: center;
+    }
+    #root #s6-37 {
+      color: #eceee4;
+    }
+    #root #s6-99 {
+      color: #e0705b;
+      font-weight: 600;
+      opacity: 0;
+    }
+    #root #s6-strike {
+      position: absolute;
+      left: -3px;
+      right: -3px;
+      top: 50%;
+      height: 3px;
+      margin-top: -1px;
+      background: #e0705b;
+      transform-origin: left center;
+      z-index: 2;
+    }
+    #root #s6-rowbg {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 155px;
+      height: 44px;
+      background: #3a2118;
+      opacity: 0;
+      z-index: 0;
+    }
+    #root #s6-acopy {
+      position: absolute;
+      right: 26px;
+      top: 80px;
+      z-index: 3;
+      padding: 2px 20px 6px;
+      border: 5px solid #e0705b;
+      color: #e0705b;
+      font-size: 54px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      line-height: 1.1;
+      white-space: nowrap;
+      opacity: 0;
+    }
+
+    /* stored hash block */
+    #root #s6-right {
+      position: absolute;
+      left: 1060px;
+      top: 300px;
+      width: 764px;
+    }
+    #root .s6-rlabel {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: #a4a795;
+      white-space: nowrap;
+    }
+    #root .s6-hash {
+      margin-top: 14px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 23px;
+      font-weight: 600;
+      line-height: 1.5;
+      letter-spacing: 0.03em;
+      color: #eceee4;
+      white-space: nowrap;
+    }
+    #root .s6-formula {
+      margin-top: 16px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 19px;
+      font-weight: 600;
+      color: #8f9bff;
+      white-space: nowrap;
+    }
+    #root .s6-status {
+      position: relative;
+      margin-top: 46px;
+      height: 40px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 25px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    #root .s6-status span {
+      position: absolute;
+      left: 0;
+      top: 0;
+    }
+    #root #s6-ok {
+      color: #a4a795;
+    }
+    #root #s6-bad {
+      color: #e0705b;
+      opacity: 0;
+    }
+
+    /* real tampered screenshot panel (cropped to masthead + headline + banner) */
+    #root #s6-shot {
+      position: absolute;
+      left: 154px;
+      top: 262px;
+      width: 1613px;
+      height: 562px;
+      background: #f1f1ea;
+      border: 2px solid #eceee4;
+      box-shadow: 12px 12px 0 rgba(0, 0, 0, 0.5);
+      overflow: hidden;
+      opacity: 0;
+      transform-origin: 50% 78%;
+    }
+    #root #s6-shot img {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1613px;
+      height: 1008px;
+      display: block;
+    }
+    #root #s6-ring {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1613px;
+      height: 562px;
+      overflow: visible;
+    }
+    #root #s6-ring rect {
+      fill: none;
+      stroke: #e0705b;
+      stroke-width: 5;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s6-tamper" data-width="1920" data-height="1080">
+    <div class="s6-grain"></div>
+
+    <div class="s6-h" id="s6-h">Change one fact.</div>
+    <div id="s6-sub">in a copy of the notebook — the original is untouched.</div>
+
+    <div id="s6-card">
+      <div class="s6-chead">
+        <span><span class="id">E000006</span> · app/config.py</span>
+        <span>observation · 8 lines · verbatim</span>
+      </div>
+      <div class="s6-lines">
+        <div id="s6-rowbg"></div>
+        <div class="s6-line"><span class="no">1</span><span class="code">"""Service configuration. Values are read once at process start."""</span></div>
+        <div class="s6-line"><span class="no">2</span><span class="code"> </span></div>
+        <div class="s6-line" id="s6-retry">
+          <span class="no">3</span><span class="code">RETRY_WINDOW = <span class="s6-num" data-layout-allow-overlap><span id="s6-37">37</span><span id="s6-99">99</span><span id="s6-strike"></span></span>  # seconds; widened after incident-2211</span>
+        </div>
+        <div class="s6-line"><span class="no">4</span><span class="code">TAX_RATE = 0.11</span></div>
+        <div class="s6-line"><span class="no">5</span><span class="code">MAX_LINE_ITEMS = 500</span></div>
+        <div class="s6-line"><span class="no">6</span><span class="code">CURRENCY = "IDR"</span></div>
+        <div class="s6-line"><span class="no">7</span><span class="code">SUPPORTED_CURRENCIES = ("IDR", "USD", "SGD")</span></div>
+        <div class="s6-line"><span class="no">8</span><span class="code">REPORT_PAGE_SIZE = 25</span></div>
+      </div>
+      <div id="s6-acopy">A COPY</div>
+    </div>
+
+    <div id="s6-right">
+      <div class="s6-rlabel">HASH WRITTEN INTO THE NOTEBOOK · E000006</div>
+      <div class="s6-hash">49e80484b4c8db069b50dc53ec46b01d<br />593b09d013455cf26c292a4c04f1f39d</div>
+      <div class="s6-formula">sha256( previous hash + E000006 content )</div>
+      <div class="s6-status">
+        <span id="s6-ok">✓ content matches its hash</span>
+        <span id="s6-bad">✕ content no longer matches its hash</span>
+      </div>
+    </div>
+
+    <div id="s6-shot">
+      <img src="assets/ui/tamper-top.png" alt="Real Ravaka Ledger page for a tampered copy: red banner reading This record was edited after it was written. Chain broken at E000006." />
+      <svg id="s6-ring" viewBox="0 0 1613 562" aria-hidden="true">
+        <rect x="174" y="444" width="1266" height="118" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" />
+      </svg>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const raw = gsap.timeline(); // unpaused child; exported wrapper owns pause/seek
+      // Global 1.2x slower pace (69.0 s → 82.8 s cut).
+      raw.timeScale(1 / 1.2);
+
+      // 0.15–0.5: subline arrives beside the headline carried over from the dark sheet.
+      raw.fromTo("#s6-sub", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.36, ease: "power4.out" }, 0.15);
+
+      // Card and stored hash enter.
+      raw.fromTo("#s6-card", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.46, ease: "power4.out" }, 0.22);
+      raw.fromTo("#s6-right", { opacity: 0, x: 36 }, { opacity: 1, x: 0, duration: 0.46, ease: "power4.out" }, 0.36);
+
+      // 2.3–2.9: 37 is struck, 99 replaces it, the row turns red.
+      raw.fromTo("#s6-strike", { scaleX: 0 }, { scaleX: 1, duration: 0.22, ease: "power3.out" }, 2.3);
+      raw.fromTo("#s6-99", { opacity: 0, scale: 1.35 }, { opacity: 1, scale: 1, duration: 0.26, ease: "power4.out" }, 2.48);
+      raw.to("#s6-37", { opacity: 0.4, duration: 0.2, ease: "power1.out" }, 2.5);
+      raw.to("#s6-rowbg", { opacity: 1, duration: 0.26, ease: "power2.out" }, 2.54);
+      raw.to("#s6-retry", { color: "#e0705b", duration: 0.22, ease: "power2.out" }, 2.58);
+      raw.to("#s6-ok", { opacity: 0, duration: 0.14, ease: "power1.out" }, 2.7);
+      raw.to("#s6-bad", { opacity: 1, duration: 0.18, ease: "power2.out" }, 2.74);
+
+      // "A COPY" stamp lands at 2.8.
+      raw.fromTo(
+        "#s6-acopy",
+        { opacity: 0, scale: 1.5, rotation: -10 },
+        { opacity: 1, scale: 1, rotation: -4, duration: 0.22, ease: "power3.in" },
+        2.8,
+      );
+      raw.to("#s6-acopy", { scale: 1.04, duration: 0.05, ease: "power1.out" }, 3.02);
+      raw.to("#s6-acopy", { scale: 1, duration: 0.08, ease: "power1.inOut" }, 3.07);
+
+      // 4.4–4.9: card slides away; the real tampered page enters.
+      raw.to("#s6-card", { opacity: 0, x: -960, duration: 0.4, ease: "power3.in" }, 4.38);
+      raw.to("#s6-right", { opacity: 0, x: -120, duration: 0.32, ease: "power3.in" }, 4.46);
+      raw.set("#s6-shot", { opacity: 1 }, 4.42);
+      raw.fromTo("#s6-shot", { x: 1500 }, { x: 0, duration: 0.5, ease: "power4.out" }, 4.42);
+
+      // 5.06–5.62: red ring traces the banner.
+      raw.fromTo(
+        "#s6-ring rect",
+        { strokeDashoffset: 1 },
+        { strokeDashoffset: 0, duration: 0.56, ease: "power2.inOut" },
+        5.06,
+      );
+
+      // 6.2–9.0: slow push toward the banner (1.03).
+      raw.fromTo("#s6-shot", { scale: 1 }, { scale: 1.03, duration: 2.8, ease: "power1.inOut" }, 6.2);
+
+      // 8.5–8.95: whip left into the cost scene.
+      raw.to("#s6-shot", { x: -2040, duration: 0.46, ease: "power3.in" }, 8.52);
+
+      // Export a wrapper timeline: external seeks are given real 82.8 s cut time,
+      // and this wrapper runs the authored tweens through raw's 1/1.2 timeScale.
+      const tl = gsap.timeline({ paused: true });
+      tl.add(raw);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s6-tamper"] = tl;
+      tl.seek(0);
+    })();
+  </script>
+</template>

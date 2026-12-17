@@ -1,0 +1,239 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* Tailwind's automatic source detection walks the tree with glob rules, and a
+   Next.js dynamic segment like app/runs/[id] looks like a glob character class.
+   Declaring the app directory explicitly keeps those files in the build. */
+@source "../app/**/*.{ts,tsx}";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: "Avenir Next", "Avenir", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "SF Mono", "SFMono-Regular", Menlo, Consolas, "Liberation Mono",
+    monospace;
+  --font-heading: "Avenir Next", "Avenir", "Helvetica Neue", Arial, sans-serif;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  /* Cool receipt paper, carbon ink, one ultramarine stamp. */
+  --background: #e8e9e2;
+  --foreground: #191b16;
+  --card: #f1f1ea;
+  --card-foreground: #191b16;
+  --popover: #f4f4ed;
+  --popover-foreground: #191b16;
+  --primary: #2334b8;
+  --primary-foreground: #f6f6ef;
+  --secondary: #dcded4;
+  --secondary-foreground: #191b16;
+  --muted: #dfe0d7;
+  --muted-foreground: #5d6055;
+  --accent: #d9dcef;
+  --accent-foreground: #1b2a8a;
+  --destructive: #b33723;
+  --border: #b6b9ad;
+  --input: #b6b9ad;
+  --ring: #2334b8;
+  --chart-1: #2334b8;
+  --chart-2: #8a8d80;
+  --chart-3: #b33723;
+  --chart-4: #6b6f62;
+  --chart-5: #c9cbbf;
+  --radius: 0rem;
+  --sidebar: #f1f1ea;
+  --sidebar-foreground: #191b16;
+  --sidebar-primary: #2334b8;
+  --sidebar-primary-foreground: #f6f6ef;
+  --sidebar-accent: #dcded4;
+  --sidebar-accent-foreground: #191b16;
+  --sidebar-border: #b6b9ad;
+  --sidebar-ring: #2334b8;
+}
+
+.dark {
+  --background: #15170f;
+  --foreground: #eceee4;
+  --card: #1d2016;
+  --card-foreground: #eceee4;
+  --popover: #1d2016;
+  --popover-foreground: #eceee4;
+  --primary: #8f9bff;
+  --primary-foreground: #10120a;
+  --secondary: #2a2e20;
+  --secondary-foreground: #eceee4;
+  --muted: #2a2e20;
+  --muted-foreground: #a4a795;
+  --accent: #262b44;
+  --accent-foreground: #c9ceff;
+  --destructive: #e0705b;
+  --border: #3a3f2c;
+  --input: #3a3f2c;
+  --ring: #8f9bff;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    background-image: radial-gradient(
+      color-mix(in oklab, var(--foreground) 7%, transparent) 0.5px,
+      transparent 0.5px
+    );
+    background-size: 4px 4px;
+  }
+  html {
+    @apply font-mono;
+  }
+  summary {
+    cursor: pointer;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--primary) 25%, transparent);
+  }
+}
+
+@layer components {
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .stamp {
+    display: inline-block;
+    transform: rotate(-2.5deg);
+    border: 2px double currentColor;
+    padding: 0.15rem 0.55rem;
+    font-size: 0.65rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+
+  .receipt-chip {
+    display: inline-flex;
+    align-items: center;
+    border: 1px dashed var(--border);
+    border-bottom-style: solid;
+    padding: 0.1rem 0.4rem;
+    font-size: 0.7rem;
+    color: var(--primary);
+    background: color-mix(in oklab, var(--primary) 6%, transparent);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .receipt-chip:hover {
+    background: color-mix(in oklab, var(--primary) 14%, transparent);
+    border-color: var(--primary);
+  }
+  .receipt-chip[data-ok="false"] {
+    color: var(--destructive);
+    background: color-mix(in oklab, var(--destructive) 7%, transparent);
+  }
+
+  .ledger-line {
+    display: grid;
+    grid-template-columns: 4.25rem 1fr;
+    gap: 0.75rem;
+    padding: 0 0.6rem 0 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    border-left: 3px solid transparent;
+  }
+  .ledger-line .line-no {
+    color: var(--muted-foreground);
+    text-align: right;
+    user-select: none;
+  }
+  .ledger-line[data-cited="true"] {
+    background: color-mix(in oklab, var(--primary) 16%, transparent);
+    border-left-color: var(--primary);
+  }
+
+  .ledger-gap {
+    margin: 0.35rem 0;
+    border-top: 1px dashed var(--border);
+    border-bottom: 1px dashed var(--border);
+    padding: 0.3rem 0.6rem;
+    color: var(--muted-foreground);
+    font-size: 0.68rem;
+    letter-spacing: 0.04em;
+  }
+
+  .score-bar {
+    position: relative;
+    height: 0.7rem;
+    border: 1px solid var(--border);
+    background: transparent;
+  }
+  .score-bar > span {
+    position: absolute;
+    inset: 0 auto 0 0;
+    background: var(--primary);
+  }
+  .score-bar[data-mode="rag"] > span {
+    background: repeating-linear-gradient(
+      -45deg,
+      var(--muted-foreground) 0 2px,
+      transparent 2px 4px
+    );
+  }
+  .score-bar[data-mode="recent"] > span {
+    background: color-mix(in oklab, var(--muted-foreground) 45%, transparent);
+  }
+
+  .perf-edge {
+    -webkit-mask-image: radial-gradient(circle at 4px 100%, transparent 4px, #000 4.5px);
+    mask-image: radial-gradient(circle at 4px 100%, transparent 4px, #000 4.5px);
+    -webkit-mask-size: 8px 8px;
+    mask-size: 8px 8px;
+    -webkit-mask-repeat: repeat-x;
+    mask-repeat: repeat-x;
+    -webkit-mask-position: bottom;
+    mask-position: bottom;
+    padding-bottom: 0.5rem;
+  }
+}

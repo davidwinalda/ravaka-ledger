@@ -1,0 +1,436 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background-color: #e8e9e2;
+      color: #191b16;
+      font-family: "Montserrat", sans-serif;
+    }
+    #root .s3-grain {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(25, 27, 22, 0.15) 1px, transparent 1.25px);
+      background-size: 6px 6px;
+    }
+    #root .s3-head {
+      position: absolute;
+      left: 96px;
+      top: 44px;
+      right: 96px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+    }
+    #root .s3-title {
+      font-size: 76px;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      white-space: nowrap;
+    }
+    #root .s3-sub {
+      padding-bottom: 8px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 23px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      color: #5d6055;
+      white-space: nowrap;
+    }
+    #root .s3-sub b {
+      color: #2334b8;
+    }
+    #root .s3-lane {
+      position: absolute;
+      left: 96px;
+      width: 1728px;
+      height: 200px;
+      background: #f1f1ea;
+      border: 2px solid #191b16;
+      box-shadow: 7px 7px 0 rgba(25, 27, 22, 0.12);
+    }
+    #root .lane-label {
+      position: absolute;
+      left: 28px;
+      top: 26px;
+      width: 356px;
+    }
+    #root .lane-name {
+      font-size: 31px;
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      white-space: nowrap;
+    }
+    #root .lane-tag {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 3px 10px 4px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      background: #191b16;
+      color: #f1f1ea;
+    }
+    #root .lane-sub {
+      margin-top: 12px;
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 1.3;
+      color: #5d6055;
+    }
+    #root .lane-track {
+      position: absolute;
+      left: 404px;
+      top: 80px;
+      width: 832px;
+      height: 40px;
+    }
+    #root .lane-cell {
+      position: absolute;
+      top: 0;
+      width: 11px;
+      height: 40px;
+      background: #dcded2;
+    }
+    #root .lane-fill {
+      position: absolute;
+      top: 0;
+      height: 40px;
+      transform-origin: left center;
+    }
+    #root .lane-fill.rag {
+      background: #5d6055;
+    }
+    #root .lane-fill.recent {
+      background: #5d6055;
+    }
+    #root .lane-fill.whole {
+      left: 0;
+      width: 832px;
+      background: #2334b8;
+    }
+    #root .lane-marker {
+      position: absolute;
+      left: 404px;
+      top: 38px;
+      width: 240px;
+      height: 30px;
+      margin-left: 421.5px;
+      transform: translateX(-50%);
+      text-align: center;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 30px;
+      white-space: nowrap;
+    }
+    #root .lane-marker .m {
+      position: absolute;
+      left: -80px;
+      right: -80px;
+      top: 0;
+      text-align: center;
+    }
+    #root .lane-marker .m.idle {
+      color: #5d6055;
+    }
+    #root .lane-marker .m.miss {
+      color: #b33723;
+      opacity: 0;
+    }
+    #root .lane-marker .m.found {
+      color: #2334b8;
+      opacity: 0;
+    }
+    #root .lane-marker .caret {
+      display: inline-block;
+      width: 0;
+      height: 0;
+      margin-right: 6px;
+      border-left: 5px solid transparent;
+      border-right: 5px solid transparent;
+      border-top: 7px solid currentColor;
+      vertical-align: 1px;
+    }
+    #root .lane-out {
+      position: absolute;
+      left: 1272px;
+      top: 22px;
+      width: 428px;
+    }
+    #root .lane-score {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+    }
+    #root .lane-pct {
+      font-size: 56px;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.04em;
+    }
+    #root .lane-of {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 19px;
+      font-weight: 600;
+      color: #5d6055;
+      white-space: nowrap;
+    }
+    #root .lane-answer {
+      margin-top: 8px;
+      font-size: 19.5px;
+      font-weight: 600;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+      color: #2c2f26;
+    }
+    #root .lane-answer .who {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: #5d6055;
+      display: block;
+      margin-bottom: 2px;
+    }
+    #root .lane-out.whole .lane-pct {
+      color: #2334b8;
+    }
+    #root #s3-chip {
+      position: absolute;
+      left: 404px;
+      top: 136px;
+      padding: 4px 14px 6px;
+      border: 2.5px dashed #2334b8;
+      background: #eef0fc;
+      color: #2334b8;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 24px;
+      font-weight: 600;
+      line-height: 1.25;
+      white-space: nowrap;
+      opacity: 0;
+    }
+    #root .s3-note {
+      position: absolute;
+      left: 98px;
+      top: 852px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 22px;
+      font-weight: 600;
+      color: #5d6055;
+    }
+    #root .s3-note b {
+      color: #2334b8;
+    }
+    #root #s3-blue {
+      position: absolute;
+      inset: 0;
+      z-index: 30;
+      background-color: #2334b8;
+      opacity: 0;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s3-memory" data-width="1920" data-height="1080">
+    <div class="s3-grain"></div>
+
+    <div class="s3-head" id="s3-head">
+      <div class="s3-title">Three ways to remember.</div>
+      <div class="s3-sub">SAME AI · SAME <b>9</b> QUESTIONS · SAME GRADING</div>
+    </div>
+
+    <!-- lane 1: search first (RAG) -->
+    <div class="s3-lane" id="s3-lane-rag" style="top: 186px">
+      <div class="lane-label">
+        <div class="lane-name">SEARCH FIRST <span style="color: #5d6055">(RAG)</span></div>
+        <div class="lane-sub">Searches for matching pieces and sees only those.</div>
+      </div>
+      <div class="lane-track" data-lane="rag"></div>
+      <div class="lane-marker" data-layout-allow-overflow>
+        <span class="m idle"><span class="caret"></span>ORD-7777 · 50,001</span>
+        <span class="m miss">✕ ORD-7777 · not in the 8 chunks</span>
+      </div>
+      <div class="lane-out" id="s3-out-rag">
+        <div class="lane-score"><span class="lane-pct" id="s3-pct-rag">0%</span><span class="lane-of">3 of 9</span></div>
+        <div class="lane-answer">
+          <span class="who">ANSWER · ORD-7777 QUESTION</span>
+          “I don't have that information in the excerpts provided.”
+        </div>
+      </div>
+    </div>
+
+    <!-- lane 2: last few minutes -->
+    <div class="s3-lane" id="s3-lane-recent" style="top: 400px">
+      <div class="lane-label">
+        <div class="lane-name">LAST FEW MINUTES</div>
+        <div class="lane-sub">Sees only the newest slice at the end.</div>
+      </div>
+      <div class="lane-track" data-lane="recent"></div>
+      <div class="lane-marker" data-layout-allow-overflow>
+        <span class="m idle"><span class="caret"></span>ORD-7777 · 50,001</span>
+        <span class="m miss">✕ ORD-7777 · never shown</span>
+      </div>
+      <div class="lane-out" id="s3-out-recent">
+        <div class="lane-score"><span class="lane-pct" id="s3-pct-recent">0%</span><span class="lane-of">5.5 of 9 · 1 timeout</span></div>
+        <div class="lane-answer">
+          <span class="who">ANSWER · ORD-7777 QUESTION</span>
+          “I can't determine that from what's in the recent window…”
+        </div>
+      </div>
+    </div>
+
+    <!-- lane 3: whole notebook -->
+    <div class="s3-lane" id="s3-lane-whole" style="top: 614px">
+      <div class="lane-label">
+        <div class="lane-name">WHOLE NOTEBOOK <span style="color: #2334b8">· LEDGER</span></div>
+        <div class="lane-sub">Re-reads every step, verbatim, before answering.</div>
+      </div>
+      <div class="lane-track" data-lane="whole"></div>
+      <div class="lane-marker" data-layout-allow-overflow>
+        <span class="m idle"><span class="caret"></span>ORD-7777 · 50,001</span>
+        <span class="m found"><span class="caret"></span>ORD-7777 · FOUND · line 50,001</span>
+      </div>
+      <div class="lane-out whole" id="s3-out-whole">
+        <div class="lane-score"><span class="lane-pct" id="s3-pct-whole">0%</span><span class="lane-of">9 of 9</span></div>
+        <div class="lane-answer">
+          <span class="who">ANSWER · ORD-7777 QUESTION</span>
+          “ORD-7777 (Special Customer) has the largest discount: 999.99.”
+        </div>
+      </div>
+      <div id="s3-chip">E000009:L50001</div>
+    </div>
+
+    <div class="s3-note" id="s3-note">
+      One archive, 64 ticks. <b>ORD-7777</b> sits at the exact middle: line 50,001 of 100,001.
+    </div>
+
+    <div id="s3-blue"><div class="s3-grain"></div></div>
+  </div>
+
+  <script>
+    (() => {
+      const CELLS = 64;
+      const PITCH = 13;
+      const cellHtml = Array.from({ length: CELLS }, (_, i) => `<span class="lane-cell" style="left:${i * PITCH}px"></span>`).join("");
+
+      // RAG sees 8 three-cell chunks; none of them covers the middle.
+      const RAG_CHUNKS = [[1, 3], [8, 10], [14, 16], [20, 22], [26, 28], [42, 44], [51, 53], [58, 60]];
+      const ragFill = RAG_CHUNKS.map(
+        ([a, b]) => `<span class="lane-fill rag" style="left:${a * PITCH}px;width:${(b - a + 1) * 13 - 2}px"></span>`,
+      ).join("");
+
+      const tracks = {
+        rag: cellHtml + ragFill,
+        recent: cellHtml + `<span class="lane-fill recent" style="left:${49 * PITCH}px;width:${15 * 13 - 2}px"></span>`,
+        whole: cellHtml + `<span class="lane-fill whole"></span>`,
+      };
+      document.querySelectorAll(".lane-track").forEach((el) => {
+        el.innerHTML = tracks[el.dataset.lane];
+      });
+
+      const root = document.getElementById("root");
+      const blue = document.getElementById("s3-blue");
+      const chip = document.getElementById("s3-chip");
+
+      // Where the receipt chip sits in frame space — the zoom starts from here.
+      chip.style.opacity = "0";
+      const rr = root.getBoundingClientRect();
+      const cr = chip.getBoundingClientRect();
+      const sx = rr.width / 1920 || 1;
+      const top = Math.round((cr.top - rr.top) / sx);
+      const left = Math.round((cr.left - rr.left) / sx);
+      const right = Math.round(1920 - (cr.right - rr.left) / sx);
+      const bottom = Math.round(1080 - (cr.bottom - rr.top) / sx);
+      blue.style.clipPath = `inset(${top}px ${right}px ${bottom}px ${left}px)`;
+
+      const pctEl = {
+        rag: document.getElementById("s3-pct-rag"),
+        recent: document.getElementById("s3-pct-recent"),
+        whole: document.getElementById("s3-pct-whole"),
+      };
+      const score = { rag: 0, recent: 0, whole: 0 };
+      const countTo = (raw, lane, target, at, dur) => {
+        raw.to(score, {
+          [lane]: target,
+          duration: dur,
+          ease: "power2.out",
+          onUpdate: () => {
+            pctEl[lane].textContent = Math.round(score[lane]) + "%";
+          },
+        }, at);
+      };
+
+      const raw = gsap.timeline(); // unpaused child; exported wrapper owns pause/seek
+      // Global 1.2x slower pace (69.0 s → 82.8 s cut).
+      raw.timeScale(1 / 1.2);
+
+      // Header and lanes slide in from the right (the previous page whipped left).
+      raw.fromTo("#s3-head", { opacity: 0, x: 90 }, { opacity: 1, x: 0, duration: 0.46, ease: "power4.out" }, 0.02);
+      raw.fromTo(
+        ".s3-lane",
+        { opacity: 0, x: 120 },
+        { opacity: 1, x: 0, duration: 0.5, ease: "power4.out", stagger: 0.1 },
+        0.08,
+      );
+      raw.fromTo("#s3-note", { opacity: 0 }, { opacity: 1, duration: 0.34, ease: "power2.out" }, 0.6);
+
+      // ---- RAG lights at 4.30 ----
+      raw.fromTo("#s3-lane-rag .rag", { opacity: 0 }, { opacity: 1, duration: 0.16, ease: "power2.out", stagger: 0.05 }, 4.3);
+      raw.to("#s3-lane-rag .lane-cell", { backgroundColor: "#c6c9ba", duration: 0.3, ease: "power2.out" }, 4.3);
+      raw.to("#s3-lane-rag .m.idle", { opacity: 0, duration: 0.14, ease: "power1.out" }, 4.68);
+      raw.to("#s3-lane-rag .m.miss", { opacity: 1, duration: 0.16, ease: "power2.out" }, 4.72);
+      raw.to("#s3-lane-rag .lane-name", { color: "#5d6055", duration: 0.3, ease: "power1.out" }, 4.74);
+      raw.fromTo("#s3-out-rag", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 4.74);
+      countTo(raw, "rag", 33, 4.76, 0.42);
+
+      // ---- Recent lights at 7.10 ----
+      raw.fromTo("#s3-lane-recent .recent", { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "power3.out" }, 7.1);
+      raw.to("#s3-lane-recent .lane-cell", { backgroundColor: "#c6c9ba", duration: 0.3, ease: "power2.out" }, 7.1);
+      raw.to("#s3-lane-recent .m.idle", { opacity: 0, duration: 0.14, ease: "power1.out" }, 7.42);
+      raw.to("#s3-lane-recent .m.miss", { opacity: 1, duration: 0.16, ease: "power2.out" }, 7.46);
+      raw.to("#s3-lane-recent .lane-name", { color: "#5d6055", duration: 0.3, ease: "power1.out" }, 7.48);
+      raw.fromTo("#s3-out-recent", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 7.46);
+      countTo(raw, "recent", 61, 7.48, 0.44);
+
+      // ---- Whole notebook lights at 9.00 (23.50 s) ----
+      raw.fromTo("#s3-lane-whole .whole", { scaleX: 0 }, { scaleX: 1, duration: 0.56, ease: "power1.inOut" }, 9.0);
+      raw.to("#s3-lane-whole .lane-cell", { backgroundColor: "#8f9bff", duration: 0.3, ease: "power2.out" }, 9.02);
+      raw.to("#s3-lane-whole .lane-marker .m.idle", { opacity: 0, duration: 0.12, ease: "power1.out" }, 9.3);
+      raw.fromTo(
+        "#s3-lane-whole .lane-marker .m.found",
+        { opacity: 0, scale: 1.18 },
+        { opacity: 1, scale: 1, duration: 0.2, ease: "power3.out" },
+        9.32,
+      );
+      raw.fromTo("#s3-out-whole", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 9.52);
+      countTo(raw, "whole", 100, 9.56, 0.46);
+
+      // Receipt chip lands, gets clicked, then zooms into the next world.
+      raw.set(chip, { opacity: 1 }, 9.72);
+      raw.fromTo(chip, { y: -18, scale: 0.9 }, { y: 0, scale: 1, duration: 0.2, ease: "power4.out" }, 9.72);
+      raw.to(chip, { scale: 0.94, duration: 0.06, ease: "power2.in" }, 9.97);
+      raw.to(chip, { scale: 1, duration: 0.12, ease: "power2.out" }, 10.04);
+
+      raw.set(blue, { opacity: 1 }, 11.94);
+      raw.fromTo(
+        blue,
+        { clipPath: `inset(${top}px ${right}px ${bottom}px ${left}px)` },
+        { clipPath: "inset(0px 0px 0px 0px)", duration: 0.46, ease: "power3.inOut" },
+        11.95,
+      );
+
+      // Export a wrapper timeline: external seeks are given real 82.8 s cut time,
+      // and this wrapper runs the authored tweens through raw's 1/1.2 timeScale.
+      const tl = gsap.timeline({ paused: true });
+      tl.add(raw);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s3-memory"] = tl;
+      tl.seek(0);
+    })();
+  </script>
+</template>
