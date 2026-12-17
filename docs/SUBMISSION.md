@@ -5,14 +5,29 @@
 Friday, Dec 18, 2026, 11:59 p.m. PT = **Saturday, Dec 19, 14:59 WIB**. The X post
 and the entry form must both be in by then.
 
+## Final submission record
+
+Submitted **2026-12-17** (WIB), entry form confirmation: “entry received”.
+
+| Item | Final value |
+|---|---|
+| X entry post | <https://x.com/davwinx/status/2133459048658006427> (`@davwinx`) |
+| Live UI demo | <https://ravaka-ledger-viewer.vercel.app> (3 real runs, Vercel Hobby) |
+| Public repo | <https://github.com/davidwinalda/ravaka-ledger> |
+| Repo commit at submission | `f2b8d56` (includes the MCP option `194f993`) |
+| Demo video | `demo-video/renders/ravaka-ledger-demo.mp4` (82.8 s, 1920×1080) |
+| Entry form | <https://subq.ai/contextmax#entry-form> — submitted |
+| Reminder | Keep the repo public until winners are announced (week of Dec 21). |
+
+
 ## What the rules require
 
-- [ ] Project uses Savant through the SubQ API, OpenCode or Vercel (we call
+- [x] Project uses Savant through the SubQ API, OpenCode or Vercel (we call
       `https://api.subq.ai/v1` directly, model `subq-savant-1.4`).
-- [ ] Public code repository, any license, README explains how Savant is used.
-- [ ] X post from a public account with: repo link, demo video or screenshots,
+- [x] Public code repository, any license, README explains how Savant is used.
+- [x] X post from a public account with: repo link, demo video or screenshots,
       `@subquadratic` tag, `#BuiltWithSavant` and `#contest`.
-- [ ] Entry form at subq.ai/contextmax with name, email, X handle, country,
+- [x] Entry form at subq.ai/contextmax with name, email, X handle, country,
       post link, repo link, team members, 18+ confirmation.
 - [ ] Up to 3 entries; each needs its own post and form. One is enough.
 
@@ -70,7 +85,13 @@ Longer version:
 > One session hit the rate limit mid-run; it resumed from its own ledger and
 > finished. #BuiltWithSavant
 
-Attach the 60-second demo video. Tag `@subquadratic` in the video too.
+Attach the final 82.8-second demo video
+(`demo-video/renders/ravaka-ledger-demo.mp4`). Tag `@subquadratic` in the video
+too.
+
+Final posted thread (2026-12-17): entry post T1 (video + repo link + tags), then
+replies on the idea, receipts, Savant usage, memory-test results, MCP support,
+the live viewer link, and the CC BY 4.0 sound credits.
 
 ## Demo video shot list (60-75s)
 
