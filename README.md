@@ -82,6 +82,23 @@ Tests:
 python3 -m unittest discover -s tests -v
 ```
 
+## Optional: use with coding agents (MCP)
+
+Everything above works exactly as before. If you use a coding agent that speaks
+MCP — Goose, Pi or OpenCode — you can also give it the ledger as a local
+stdio memory tool (no network server, no dependencies):
+
+```bash
+python3 -m ravaka_ledger.mcp --ledger .ravaka/ledger.jsonl
+```
+
+The agent gets `ledger_append`, `ledger_read`, `ledger_verify` and
+`ledger_receipt`, plus a readable `ledger://current` resource. This is
+cooperative memory (the model chooses when to call the tools); it does not
+replace the agent's own context or automatic full-ledger replay. Config
+snippets for Goose, Pi and OpenCode, agent instructions and limits:
+[docs/MCP.md](docs/MCP.md).
+
 ## The demo
 
 `demo/workspace` is a small billing library with a failing test. A run copies it
@@ -145,6 +162,7 @@ Agent events ──► Ledger.append ──► ledger.jsonl (hash-chained, appen
 - `ravaka_ledger/agent.py` – the full-replay agent loop
 - `ravaka_ledger/rag.py` – BM25 and recent-window baselines
 - `ravaka_ledger/eval.py` – recall audit and report
+- `ravaka_ledger/mcp.py` – optional stdio MCP server for coding agents
 
 ## Limits
 

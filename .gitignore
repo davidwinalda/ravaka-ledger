@@ -12,5 +12,8 @@ venv/
 # Local runs (ledgers, copied demo workspaces, reports)
 runs/
 
+# Local MCP ledger created by coding agents
+.ravaka/
+
 # Read-only snapshots of private projects used as reference
 reference/
