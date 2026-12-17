@@ -1,0 +1,639 @@
+{
+  "live": true,
+  "ledger": "/Users/davidwinalda/Documents/PROJECTS/competition/subquadratic/runs/20261216T083614Z/ledger.jsonl",
+  "stats": {
+    "session_id": "demo-20261216T083614Z",
+    "events": 24,
+    "chars": 184557,
+    "approx_tokens": 46139,
+    "kinds": {
+      "observation": 12,
+      "user": 1,
+      "assistant": 4,
+      "tool_result": 4,
+      "screen": 3
+    },
+    "path": "/Users/davidwinalda/Documents/PROJECTS/competition/subquadratic/runs/20261216T083614Z/ledger.jsonl"
+  },
+  "agent": {
+    "finished": true,
+    "summary": "The failing test came from invoice_total applying tax to the raw subtotal and subtracting the discount afterwards, contrary to the documented rule that discount is applied first and tax second. Fixed the formula in app/invoice.py to round((subtotal - discount) * (1 + TAX_RATE), 2) without touching the tests; the suite now passes (2 tests OK).",
+    "receipts": [
+      "E000007",
+      "E000011",
+      "E000015",
+      "E000018",
+      "E000021"
+    ],
+    "steps": 4
+  },
+  "recall": [
+    {
+      "question_id": "retry-window",
+      "mode": "full",
+      "answer": "37 (seconds)",
+      "score": 1.0,
+      "receipts": [
+        "E000006"
+      ],
+      "checks": [
+        "ReceiptCheck(receipt=Receipt(event_id='E000006', start=None, end=None, raw='E000006'), ok=True, reason='', excerpt='\"\"\"Service configuration. Values are read once at process start.\"\"\"\\n\\nRETRY_WINDOW = 37  # seconds; widened after incident-2211\\nTAX_RATE = 0.11\\nMAX_LINE_ITEMS = 500\\nCURRENCY = \"IDR\"\\nSUPPORTED_CURRENCIES = (\"IDR\", \"USD\", \"SGD\")\\nREPORT_PAGE_SIZE = 25', meta={'kind': 'observation', 'source': 'workspace', 'line_count': 8})"
+      ],
+      "citation_hit": true,
+      "prompt_tokens": 98906,
+      "cached_tokens": 0,
+      "completion_tokens": 27,
+      "error": ""
+    },
+    {
+      "question_id": "retry-window",
+      "mode": "rag",
+      "answer": "I can't determine that from the excerpts provided.",
+      "score": 0.0,
+      "receipts": [],
+      "checks": [],
+      "citation_hit": false,
+      "prompt_tokens": 1819,
+      "cached_tokens": 0,
+      "completion_tokens": 47,
+      "error": ""
+    },
+    {
+      "question_id": "retry-window",
+      "mode": "recent",
+      "answer": "`RETRY_WINDOW` is set to `37` seconds in `app/config.py` [E000006]:\n\n```python\nRETRY_WINDOW = 37  # seconds; widened after incident-2211\n```\n\nThe changelog confirms this value was widened after the carrier outage (incident-2211) [E000003].",
+      "score": 1.0,
+      "receipts": [
+        "E000006",
+        "E000003"
+      ],
+      "checks": [
+        "ReceiptCheck(receipt=Receipt(event_id='E000006', start=None, end=None, raw='E000006'), ok=True, reason='', excerpt='\"\"\"Service configuration. Values are read once at process start.\"\"\"\\n\\nRETRY_WINDOW = 37  # seconds; widened after incident-2211\\nTAX_RATE = 0.11\\nMAX_LINE_ITEMS = 500\\nCURRENCY = \"IDR\"\\nSUPPORTED_CURRENCIES = (\"IDR\", \"USD\", \"SGD\")\\nREPORT_PAGE_SIZE = 25', meta={'kind': 'observation', 'source': 'workspace', 'line_count': 8})",
+        "ReceiptCheck(receipt=Receipt(event_id='E000003', start=None, end=None, raw='E000003'), ok=True, reason='', excerpt='# Changelog\\n\\n## 0.4.1\\n- Retry window widened to 37 seconds after the carrier outage (incident-2211).\\n- Currency list extended with SGD.\\n\\n## 0.4.0\\n- Invoice totals now support per-line discounts and tax.\\n- Added the order report.\\n\\n## 0.3.2\\n- Fixed the line total rounding for fractional quantities.\\n\\n## 0.3.1\\n- Initial public release of the billing library.', meta={'kind': 'observation', 'source': 'workspace', 'line_count': 15})"
+      ],
+      "citation_hit": true,
+      "prompt_tokens": 98223,
+      "cached_tokens": 0,
+      "completion_tokens": 133,
+      "error": ""
+    },
+    {
+      "question_id": "test-expectation",
+      "mode": "full",
+      "answer": "99.9 (one line: qty 1 × 100.00, minus 10.00 discount = 90.00, plus 11% tax = 99.90)",
+      "score": 1.0,
+      "receipts": [
+        "E000012",
+        "E000015"
+      ],
+      "checks": [
+        "ReceiptCheck(receipt=Receipt(event_id='E000012', start=None, end=None, raw='E000012'), ok=True, reason='', excerpt='import unittest\\n\\nfrom app.invoice import invoice_total\\n\\n\\nclass InvoiceTotalTest(unittest.TestCase):\\n    def test_discount_is_applied_before_tax(self):\\n        lines = [{\"qty\": 1, \"unit_price\": 100.0, \"discount\": 10.0}]\\n        self.assertEqual(invoice_total(lines), 99.9)\\n\\n    def test_empty_invoice(self):\\n        self.assertEqual(invoice_total([]), 0.0)', meta={'kind': 'observation', 'source': 'workspace', 'line_count': 12})",
+        "ReceiptCheck(receipt=Receipt(event_id='E000015', start=None, end=None, raw='E000015'), ok=True, reason='', excerpt='$ cd /workspace 2>/dev/null || cd \"$(pwd)\"; python3 -m unittest discover -s tests -v 2>&1 | tail -30\\n[stdout]\\ntest_discount_is_applied_before_tax (test_invoice.InvoiceTotalTest.test_discount_is_applied_before_tax) ... FAIL\\ntest_empty_invoice (test_invoice.InvoiceTotalTest.test_empty_invoice) ... ok\\n\\n======================================================================\\nFAIL: test_discount_is_appli', meta={'kind': 'tool_result', 'source': 'tool:shell', 'line_count': 19})"
+      ],
+      "citation_hit": true,
+      "prompt_tokens": 98911,
+      "cached_tokens": 98816,
+      "completion_tokens": 119,
+      "error": ""
+    },
+    {
+      "question_id": "test-expectation",
+      "mode": "rag",
+      "answer": "99.90",
+      "score": 1.0,
+      "receipts": [
+        "[E000023:L7]"
+      ],
+      "checks": [
+        "ReceiptCheck(receipt=Receipt(event_id='', start=None, end=None, raw='[E000023:L7]'), ok=False, reason=\"malformed receipt '[E000023:L7]'\", excerpt='', meta={})"
+      ],
+      "citation_hit": false,
+      "prompt_tokens": 2440,
+      "cached_tokens": 0,
+      "completion_tokens": 206,
+      "error": ""
+    },
+    {
+      "question_id": "test-expectation",
+      "mode": "recent",
+      "answer": "It expects **99.9** [E000012].",
+      "score": 1.0,
+      "receipts": [
+        "E000012",
+        "E000015"
+      ],
+      "checks": [
+        "ReceiptCheck(receipt=Receipt(event_id='E000012', start=None, end=None, raw='E000012'), ok=True, reason='', excerpt='import unittest\\n\\nfrom app.invoice import invoice_total\\n\\n\\nclass InvoiceTotalTest(unittest.TestCase):\\n    def test_discount_is_applied_before_tax(self):\\n        lines = [{\"qty\": 1, \"unit_price\": 100.0, \"discount\": 10.0}]\\n        self.assertEqual(invoice_total(lines), 99.9)\\n\\n    def test_empty_invoice(self):\\n        self.assertEqual(invoice_total([]), 0.0)', meta={'kind': 'observation', 'source': 'workspace', 'line_count': 12})",
+        "ReceiptCheck(receipt=Receipt(event_id='E000015', start=None, end=None, raw='E000015'), ok=True, reason='', excerpt='$ cd /workspace 2>/dev/null || cd \"$(pwd)\"; python3 -m unittest discover -s tests -v 2>&1 | tail -30\\n[stdout]\\ntest_discount_is_applied_before_tax (test_invoice.InvoiceTotalTest.test_discount_is_applied_before_tax) ... FAIL\\ntest_empty_invoice (test_invoice.InvoiceTotalTest.test_empty_invoice) ... ok\\n\\n======================================================================\\nFAIL: test_discount_is_appli', meta={'kind': 'tool_result', 'source': 'tool:shell', 'line_count': 19})"
+      ],
+      "citation_hit": true,
+      "prompt_tokens": 98228,
+      "cached_tokens": 98176,
+      "completion_tokens": 68,
+      "error": ""
+    },
+    {
+      "question_id": "order-id",
+      "mode": "full",
+      "answer": "ORD-0042",
+      "score": 1.0,
+      "receipts": [
+        "E000010"
+      ],
+      "checks": [
+        "ReceiptCheck(receipt=Receipt(event_id='E000010', start=None, end=None, raw='E000010'), ok=True, reason='', excerpt='order_id,customer,qty,unit_price,discount\\nORD-0001,Anika,2,12.50,0.00\\nORD-0002,Budi,1,45.00,2.50\\nORD-0003,Citra,4,7.25,0.00\\nORD-0004,Dewi,3,18.40,1.00\\nORD-0005,Eko,1,120.00,10.00\\nORD-0006,Fajar,2,33.30,0.00\\nORD-0007,Gita,5,4.80,0.00\\nORD-0008,Hadi,1,88.10,5.00\\nORD-0009,Indah,2,15.75,0.00\\nORD-0010,Joko,3,22.00,2.00\\nORD-0011,Kiki,1,9.99,0.00\\nORD-0012,Lina,4,6.40,0.00\\nORD-0013,Made,2,54.20,4.00\\nORD-00', meta={'kind': 'observation', 'source': 'workspace', 'line_count': 25})"
+      ],
+      "citation_hit": true,
+      "prompt_tokens": 98907,
+      "cached_tokens": 98816,
+      "completion_tokens": 90,
+      "error": ""
+    },
+    {
+      "question_id": "order-id",
+      "mode": "rag",
+      "answer": "The excerpts do not contain the order data, so I cannot identify which order id has quantity 3 at unit price 19.99. The sample orders live in `data/orders.csv` [E000004:L14], but no contents of that file appear here.",
+      "score": 0.0,
+      "receipts": [
+        "E000004:L14"
+      ],
+      "checks": [
+        "ReceiptCheck(receipt=Receipt(event_id='E000004', start=14, end=14, raw='E000004:L14'), ok=True, reason='', excerpt='- `data/orders.csv` – sample orders', meta={'kind': 'observation', 'source': 'workspace', 'line_count': 15})"
+      ],
+      "citation_hit": false,
+      "prompt_tokens": 1911,
+      "cached_tokens": 0,
+      "completion_tokens": 125,
+      "error": ""
+    },
+    {
+      "question_id": "order-id",
+      "mode": "recent",
+      "answer": "ORD-0042 (customer Bima): `ORD-0042,Bima,3,19.99,0.00` [E000010]",
+      "score": 1.0,
+      "receipts": [
+        "E000010"
+      ],
+      "checks": [
+        "ReceiptCheck(receipt=Receipt(event_id='E000010', start=None, end=None, raw='E000010'), ok=True, reason='', excerpt='order_id,customer,qty,unit_price,discount\\nORD-0001,Anika,2,12.50,0.00\\nORD-0002,Budi,1,45.00,2.50\\nORD-0003,Citra,4,7.25,0.00\\nORD-0004,Dewi,3,18.40,1.00\\nORD-0005,Eko,1,120.00,10.00\\nORD-0006,Fajar,2,33.30,0.00\\nORD-0007,Gita,5,4.80,0.00\\nORD-0008,Hadi,1,88.10,5.00\\nORD-0009,Indah,2,15.75,0.00\\nORD-0010,Joko,3,22.00,2.00\\nORD-0011,Kiki,1,9.99,0.00\\nORD-0012,Lina,4,6.40,0.00\\nORD-0013,Made,2,54.20,4.00\\nORD-00', meta={'kind': 'observation', 'source': 'workspace', 'line_count': 25})"
+      ],
+      "citation_hit": true,
+      "prompt_tokens": 98224,
+      "cached_tokens": 98176,
+      "completion_tokens": 225,
+      "error": ""
+    },
+    {
+      "question_id": "first-command",
+      "mode": "full",
+      "answer": "cd /workspace 2>/dev/null || cd \"$(pwd)\"; python3 -m unittest discover -s tests -v 2>&1 | tail -30",
+      "score": 1.0,
+      "receipts": [
+        "E000015"
+      ],
+      "checks": [
+        "ReceiptCheck(receipt=Receipt(event_id='E000015', start=None, end=None, raw='E000015'), ok=True, reason='', excerpt='$ cd /workspace 2>/dev/null || cd \"$(pwd)\"; python3 -m unittest discover -s tests -v 2>&1 | tail -30\\n[stdout]\\ntest_discount_is_applied_before_tax (test_invoice.InvoiceTotalTest.test_discount_is_applied_before_tax) ... FAIL\\ntest_empty_invoice (test_invoice.InvoiceTotalTest.test_empty_invoice) ... ok\\n\\n======================================================================\\nFAIL: test_discount_is_appli', meta={'kind': 'tool_result', 'source': 'tool:shell', 'line_count': 19})"
+      ],
+      "citation_hit": true,
+      "prompt_tokens": 98901,
+      "cached_tokens": 98816,
+      "completion_tokens": 112,
+      "error": ""
+    },
+    {
+      "question_id": "first-command",
+      "mode": "rag",
+      "answer": "The first shell command was `cd /workspace 2>/dev/null || cd \"$(pwd)\"; python3 -m unittest discover -s tests -v 2>&1 | tail -30`, which ran the billing test suite and reported `FAILED (failures=1)` out of 2 tests [E000016:L1-L8]. (A later run of a similar test command, with `tail -10`, reported OK [E000022:L1-L8].)",
+      "score": 1.0,
+      "receipts": [
+        "[E000016:L1-L8]",
+        "[E000022:L1-L8]"
+      ],
+      "checks": [
+        "ReceiptCheck(receipt=Receipt(event_id='', start=None, end=None, raw='[E000016:L1-L8]'), ok=False, reason=\"malformed receipt '[E000016:L1-L8]'\", excerpt='', meta={})",
+        "ReceiptCheck(receipt=Receipt(event_id='', start=None, end=None, raw='[E000022:L1-L8]'), ok=False, reason=\"malformed receipt '[E000022:L1-L8]'\", excerpt='', meta={})"
+      ],
+      "citation_hit": false,
+      "prompt_tokens": 2105,
+      "cached_tokens": 0,
+      "completion_tokens": 377,
+      "error": ""
+    },
+    {
+      "question_id": "first-command",
+      "mode": "recent",
+      "answer": "The first shell command was [E000016]:\n\n```bash\ncd /workspace 2>/dev/null || cd \"$(pwd)\"; python3 -m unittest discover -s tests -v 2>&1 | tail -30\n```\n\nIt ran the billing test suite and showed one failure: `test_discount_is_applied_before_tax` returned 101.0 instead of the expected 99.9 [E000015].",
+      "score": 1.0,
+      "receipts": [
+        "E000015",
+        "E000016"
+      ],
+      "checks": [
+        "ReceiptCheck(receipt=Receipt(event_id='E000015', start=None, end=None, raw='E000015'), ok=True, reason='', excerpt='$ cd /workspace 2>/dev/null || cd \"$(pwd)\"; python3 -m unittest discover -s tests -v 2>&1 | tail -30\\n[stdout]\\ntest_discount_is_applied_before_tax (test_invoice.InvoiceTotalTest.test_discount_is_applied_before_tax) ... FAIL\\ntest_empty_invoice (test_invoice.InvoiceTotalTest.test_empty_invoice) ... ok\\n\\n======================================================================\\nFAIL: test_discount_is_appli', meta={'kind': 'tool_result', 'source': 'tool:shell', 'line_count': 19})",
+        "ReceiptCheck(receipt=Receipt(event_id='E000016', start=None, end=None, raw='E000016'), ok=True, reason='', excerpt='$ shell {\"command\": \"cd /workspace 2>/dev/null || cd \\\\\"$(pwd)\\\\\"; python3 -m unittest discover -s tests -v 2>&1 | tail -30\", \"timeout_s\": 60}\\n----------------------------------------------------------------------\\nRan 2 tests in 0.000s\\n\\nFAILED (failures=1)\\n\\n[exit code: 0]\\n[status: ok]', meta={'kind': 'screen', 'source': 'computer', 'line_count': 8})"
+      ],
+      "citation_hit": true,
+      "prompt_tokens": 98218,
+      "cached_tokens": 98176,
+      "completion_tokens": 200,
+      "error": ""
+    },
+    {
+      "question_id": "bug",
+      "mode": "full",
+      "answer": "I changed only `invoice_total` in app/invoice.py. It computed `round(subtotal * (1 + TAX_RATE) - discount, 2)`, i.e. tax on the raw subtotal with the discount subtracted afterwards, which contradicts the operations manual (\"the invoice total applies the discount first and the tax rate second\") and made the test fail (101.0 instead of 99.9 for 1 x 100.0 with a 10.0 discount at an 11% tax rate). The fix applies the discount first, then tax: `round((subtotal - discount) * (1 + TAX_RATE), 2)`. `line_total` was left unchanged, and so were the tests.",
+      "score": 1.0,
+      "receipts": [
+        "E000007",
+        "E000011",
+        "E000012",
+        "E000015",
+        "E000018",
+        "E000021"
+      ],
+      "checks": [
+        "ReceiptCheck(receipt=Receipt(event_id='E000007', start=None, end=None, raw='E000007'), ok=True, reason='', excerpt='\"\"\"Invoice totals for the Acme billing service.\"\"\"\\n\\nfrom .config import TAX_RATE\\n\\n\\ndef line_total(quantity, unit_price):\\n    \"\"\"Total for one line, rounded to cents.\"\"\"\\n    return round(quantity * unit_price, 2)\\n\\n\\ndef invoice_total(lines):\\n    \"\"\"Subtotal, minus discounts, plus tax.\"\"\"\\n    subtotal = sum(line_total(line[\"qty\"], line[\"unit_price\"]) for line in lines)\\n    discount = sum(line.get(\"di', meta={'kind': 'observation', 'source': 'workspace', 'line_count': 15})",
+        "ReceiptCheck(receipt=Receipt(event_id='E000011', start=None, end=None, raw='E000011'), ok=True, reason='', excerpt='# Acme Billing Operations Manual\\n\\nThis manual describes how the Acme billing service is operated. It is written\\nfor the on-call engineer who has to make a decision without waking anyone up.\\n\\n## 1. Scope\\n\\nThe service computes invoice totals for orders placed through the Acme\\nstorefront. Each order has one or more lines. A line has a quantity, a unit\\nprice, and an optional discount. The invoice tota', meta={'kind': 'observation', 'source': 'workspace', 'line_count': 98})",
+        "ReceiptCheck(receipt=Receipt(event_id='E000012', start=None, end=None, raw='E000012'), ok=True, reason='', excerpt='import unittest\\n\\nfrom app.invoice import invoice_total\\n\\n\\nclass InvoiceTotalTest(unittest.TestCase):\\n    def test_discount_is_applied_before_tax(self):\\n        lines = [{\"qty\": 1, \"unit_price\": 100.0, \"discount\": 10.0}]\\n        self.assertEqual(invoice_total(lines), 99.9)\\n\\n    def test_empty_invoice(self):\\n        self.assertEqual(invoice_total([]), 0.0)', meta={'kind': 'observation', 'source': 'workspace', 'line_count': 12})",
+        "ReceiptCheck(receipt=Receipt(event_id='E000015', start=None, end=None, raw='E000015'), ok=True, reason='', excerpt='$ cd /workspace 2>/dev/null || cd \"$(pwd)\"; python3 -m unittest discover -s tests -v 2>&1 | tail -30\\n[stdout]\\ntest_discount_is_applied_before_tax (test_invoice.InvoiceTotalTest.test_discount_is_applied_before_tax) ... FAIL\\ntest_empty_invoice (test_invoice.InvoiceTotalTest.test_empty_invoice) ... ok\\n\\n======================================================================\\nFAIL: test_discount_is_appli', meta={'kind': 'tool_result', 'source': 'tool:shell', 'line_count': 19})",
+        "ReceiptCheck(receipt=Receipt(event_id='E000018', start=None, end=None, raw='E000018'), ok=True, reason='', excerpt='wrote 623 characters to app/invoice.py', meta={'kind': 'tool_result', 'source': 'tool:write_file', 'line_count': 1})",
+        "ReceiptCheck(receipt=Receipt(event_id='E000021', start=None, end=None, raw='E000021'), ok=True, reason='', excerpt='$ python3 -m unittest discover -s tests -v 2>&1 | tail -10\\n[stdout]\\ntest_discount_is_applied_before_tax (test_invoice.InvoiceTotalTest.test_discount_is_applied_before_tax) ... ok\\ntest_empty_invoice (test_invoice.InvoiceTotalTest.test_empty_invoice) ... ok\\n\\n----------------------------------------------------------------------\\nRan 2 tests in 0.000s\\n\\nOK\\n\\n[exit code: 0]', meta={'kind': 'tool_result', 'source': 'tool:shell', 'line_count': 11})"
+      ],
+      "citation_hit": true,
+      "prompt_tokens": 98906,
+      "cached_tokens": 98816,
+      "completion_tokens": 278,
+      "error": ""
+    },
+    {
+      "question_id": "bug",
+      "mode": "rag",
+      "answer": "I changed `invoice_total` in `app/invoice.py` [E000023:L1-L13]. It had been applying tax to the raw subtotal and subtracting the discount afterward, but the manual says the discount must be applied first and tax computed on the discounted subtotal [E000011:L8-L12][E000011:L26-L32]. The fix changed the calculation to `round((subtotal - discount) * (1 + TAX_RATE), 2)` [E000023:L9-L13].",
+      "score": 1.0,
+      "receipts": [
+        "E000023:L1-L13",
+        "E000011:L8-L12",
+        "E000011:L26-L32"
+      ],
+      "checks": [
+        "ReceiptCheck(receipt=Receipt(event_id='E000023', start=1, end=13, raw='E000023:L1-L13'), ok=True, reason='', excerpt='**Cause:** in [E000007], `invoice_total` applied tax to the raw subtotal and subtracted the discount *afterwards*:\\n\\n```python\\nreturn round(subtotal * (1 + TAX_RATE) - discount, 2)\\n```\\n\\nThe manual states the opposite ordering is a legal requirement: \"The invoice total applies the discount first and the tax rate second\" and \"Tax is computed on the discounted subtotal\" [E000011]. The test encodes tha', meta={'kind': 'assistant', 'source': 'agent', 'line_count': 18})",
+        "ReceiptCheck(receipt=Receipt(event_id='E000011', start=8, end=12, raw='E000011:L8-L12'), ok=True, reason='', excerpt='The service computes invoice totals for orders placed through the Acme\\nstorefront. Each order has one or more lines. A line has a quantity, a unit\\nprice, and an optional discount. The invoice total applies the discount first\\nand the tax rate second. This ordering is a legal requirement in the markets we\\nserve, not an implementation detail.', meta={'kind': 'observation', 'source': 'workspace', 'line_count': 98})",
+        "ReceiptCheck(receipt=Receipt(event_id='E000011', start=26, end=32, raw='E000011:L26-L32'), ok=True, reason='', excerpt='## 3. Tax and discounts\\n\\nTax is computed on the discounted subtotal. A common mistake is to compute tax\\non the raw subtotal and subtract the discount afterwards. The two orders differ\\nby exactly `discount * tax_rate`, which is small per invoice and large per\\nmonth. Finance reconciles this number every Monday and will file a ticket if it\\nis off.', meta={'kind': 'observation', 'source': 'workspace', 'line_count': 98})"
+      ],
+      "citation_hit": false,
+      "prompt_tokens": 1913,
+      "cached_tokens": 0,
+      "completion_tokens": 374,
+      "error": ""
+    },
+    {
+      "question_id": "bug",
+      "mode": "recent",
+      "answer": "",
+      "score": 0.0,
+      "receipts": [],
+      "checks": [],
+      "citation_hit": false,
+      "prompt_tokens": 0,
+      "cached_tokens": 0,
+      "completion_tokens": 0,
+      "error": "JSONDecodeError: Expecting ',' delimiter: line 2 column 526 (char 527)"
+    },
+    {
+      "question_id": "test-runs",
+      "mode": "full",
+      "answer": "Twice: once before the fix to reproduce the failure, and once after the fix to prove it passes.",
+      "score": 1.0,
+      "receipts": [
+        "E000015",
+        "E000021"
+      ],
+      "checks": [
+        "ReceiptCheck(receipt=Receipt(event_id='E000015', start=None, end=None, raw='E000015'), ok=True, reason='', excerpt='$ cd /workspace 2>/dev/null || cd \"$(pwd)\"; python3 -m unittest discover -s tests -v 2>&1 | tail -30\\n[stdout]\\ntest_discount_is_applied_before_tax (test_invoice.InvoiceTotalTest.test_discount_is_applied_before_tax) ... FAIL\\ntest_empty_invoice (test_invoice.InvoiceTotalTest.test_empty_invoice) ... ok\\n\\n======================================================================\\nFAIL: test_discount_is_appli', meta={'kind': 'tool_result', 'source': 'tool:shell', 'line_count': 19})",
+        "ReceiptCheck(receipt=Receipt(event_id='E000021', start=None, end=None, raw='E000021'), ok=True, reason='', excerpt='$ python3 -m unittest discover -s tests -v 2>&1 | tail -10\\n[stdout]\\ntest_discount_is_applied_before_tax (test_invoice.InvoiceTotalTest.test_discount_is_applied_before_tax) ... ok\\ntest_empty_invoice (test_invoice.InvoiceTotalTest.test_empty_invoice) ... ok\\n\\n----------------------------------------------------------------------\\nRan 2 tests in 0.000s\\n\\nOK\\n\\n[exit code: 0]', meta={'kind': 'tool_result', 'source': 'tool:shell', 'line_count': 11})"
+      ],
+      "citation_hit": true,
+      "prompt_tokens": 98905,
+      "cached_tokens": 98816,
+      "completion_tokens": 74,
+      "error": ""
+    },
+    {
+      "question_id": "test-runs",
+      "mode": "rag",
+      "answer": "The excerpts don't record every command I ran, so I can't give an exact count. What they do show is at least two runs of the suite: one failing run before the fix (1 failure) [E000023] and one passing run afterwards, where `python3 -m unittest discover -s tests -v` reported both tests OK (2 tests, 0 failures) [E000023:L17].",
+      "score": 1.0,
+      "receipts": [
+        "E000023"
+      ],
+      "checks": [
+        "ReceiptCheck(receipt=Receipt(event_id='E000023', start=None, end=None, raw='E000023'), ok=True, reason='', excerpt='**Cause:** in [E000007], `invoice_total` applied tax to the raw subtotal and subtracted the discount *afterwards*:\\n\\n```python\\nreturn round(subtotal * (1 + TAX_RATE) - discount, 2)\\n```\\n\\nThe manual states the opposite ordering is a legal requirement: \"The invoice total applies the discount first and the tax rate second\" and \"Tax is computed on the discounted subtotal\" [E000011]. The test encodes tha', meta={'kind': 'assistant', 'source': 'agent', 'line_count': 18})"
+      ],
+      "citation_hit": false,
+      "prompt_tokens": 2225,
+      "cached_tokens": 0,
+      "completion_tokens": 352,
+      "error": ""
+    },
+    {
+      "question_id": "test-runs",
+      "mode": "recent",
+      "answer": "Twice: once before the fix, which failed 1 of 2 tests [E000015], and once after the fix, which passed both tests [E000021]. (The other two entries are just the shell echoes of those same two commands [E000016][E000022].)",
+      "score": 1.0,
+      "receipts": [
+        "E000015",
+        "E000021",
+        "E000016",
+        "E000022"
+      ],
+      "checks": [
+        "ReceiptCheck(receipt=Receipt(event_id='E000015', start=None, end=None, raw='E000015'), ok=True, reason='', excerpt='$ cd /workspace 2>/dev/null || cd \"$(pwd)\"; python3 -m unittest discover -s tests -v 2>&1 | tail -30\\n[stdout]\\ntest_discount_is_applied_before_tax (test_invoice.InvoiceTotalTest.test_discount_is_applied_before_tax) ... FAIL\\ntest_empty_invoice (test_invoice.InvoiceTotalTest.test_empty_invoice) ... ok\\n\\n======================================================================\\nFAIL: test_discount_is_appli', meta={'kind': 'tool_result', 'source': 'tool:shell', 'line_count': 19})",
+        "ReceiptCheck(receipt=Receipt(event_id='E000021', start=None, end=None, raw='E000021'), ok=True, reason='', excerpt='$ python3 -m unittest discover -s tests -v 2>&1 | tail -10\\n[stdout]\\ntest_discount_is_applied_before_tax (test_invoice.InvoiceTotalTest.test_discount_is_applied_before_tax) ... ok\\ntest_empty_invoice (test_invoice.InvoiceTotalTest.test_empty_invoice) ... ok\\n\\n----------------------------------------------------------------------\\nRan 2 tests in 0.000s\\n\\nOK\\n\\n[exit code: 0]', meta={'kind': 'tool_result', 'source': 'tool:shell', 'line_count': 11})",
+        "ReceiptCheck(receipt=Receipt(event_id='E000016', start=None, end=None, raw='E000016'), ok=True, reason='', excerpt='$ shell {\"command\": \"cd /workspace 2>/dev/null || cd \\\\\"$(pwd)\\\\\"; python3 -m unittest discover -s tests -v 2>&1 | tail -30\", \"timeout_s\": 60}\\n----------------------------------------------------------------------\\nRan 2 tests in 0.000s\\n\\nFAILED (failures=1)\\n\\n[exit code: 0]\\n[status: ok]', meta={'kind': 'screen', 'source': 'computer', 'line_count': 8})",
+        "ReceiptCheck(receipt=Receipt(event_id='E000022', start=None, end=None, raw='E000022'), ok=True, reason='', excerpt='$ shell {\"command\": \"python3 -m unittest discover -s tests -v 2>&1 | tail -10\", \"timeout_s\": 60}\\n----------------------------------------------------------------------\\nRan 2 tests in 0.000s\\n\\nOK\\n\\n[exit code: 0]\\n[status: ok]', meta={'kind': 'screen', 'source': 'computer', 'line_count': 8})"
+      ],
+      "citation_hit": true,
+      "prompt_tokens": 98222,
+      "cached_tokens": 98176,
+      "completion_tokens": 173,
+      "error": ""
+    },
+    {
+      "question_id": "post-rewrite-exit",
+      "mode": "full",
+      "answer": "0",
+      "score": 1.0,
+      "receipts": [
+        "E000021"
+      ],
+      "checks": [
+        "ReceiptCheck(receipt=Receipt(event_id='E000021', start=None, end=None, raw='E000021'), ok=True, reason='', excerpt='$ python3 -m unittest discover -s tests -v 2>&1 | tail -10\\n[stdout]\\ntest_discount_is_applied_before_tax (test_invoice.InvoiceTotalTest.test_discount_is_applied_before_tax) ... ok\\ntest_empty_invoice (test_invoice.InvoiceTotalTest.test_empty_invoice) ... ok\\n\\n----------------------------------------------------------------------\\nRan 2 tests in 0.000s\\n\\nOK\\n\\n[exit code: 0]', meta={'kind': 'tool_result', 'source': 'tool:shell', 'line_count': 11})"
+      ],
+      "citation_hit": false,
+      "prompt_tokens": 98906,
+      "cached_tokens": 98816,
+      "completion_tokens": 42,
+      "error": ""
+    },
+    {
+      "question_id": "post-rewrite-exit",
+      "mode": "rag",
+      "answer": "The excerpts do not contain the exit code of the test run after the rewrite. The closest evidence is the proof line in the postmortem, which says the suite reported both tests OK (2 tests, 0 failures) [E000021], but no exit code is given anywhere in the provided excerpts.",
+      "score": 1.0,
+      "receipts": [
+        "E000021"
+      ],
+      "checks": [
+        "ReceiptCheck(receipt=Receipt(event_id='E000021', start=None, end=None, raw='E000021'), ok=True, reason='', excerpt='$ python3 -m unittest discover -s tests -v 2>&1 | tail -10\\n[stdout]\\ntest_discount_is_applied_before_tax (test_invoice.InvoiceTotalTest.test_discount_is_applied_before_tax) ... ok\\ntest_empty_invoice (test_invoice.InvoiceTotalTest.test_empty_invoice) ... ok\\n\\n----------------------------------------------------------------------\\nRan 2 tests in 0.000s\\n\\nOK\\n\\n[exit code: 0]', meta={'kind': 'tool_result', 'source': 'tool:shell', 'line_count': 11})"
+      ],
+      "citation_hit": false,
+      "prompt_tokens": 2084,
+      "cached_tokens": 0,
+      "completion_tokens": 128,
+      "error": ""
+    },
+    {
+      "question_id": "post-rewrite-exit",
+      "mode": "recent",
+      "answer": "0",
+      "score": 1.0,
+      "receipts": [
+        "E000021"
+      ],
+      "checks": [
+        "ReceiptCheck(receipt=Receipt(event_id='E000021', start=None, end=None, raw='E000021'), ok=True, reason='', excerpt='$ python3 -m unittest discover -s tests -v 2>&1 | tail -10\\n[stdout]\\ntest_discount_is_applied_before_tax (test_invoice.InvoiceTotalTest.test_discount_is_applied_before_tax) ... ok\\ntest_empty_invoice (test_invoice.InvoiceTotalTest.test_empty_invoice) ... ok\\n\\n----------------------------------------------------------------------\\nRan 2 tests in 0.000s\\n\\nOK\\n\\n[exit code: 0]', meta={'kind': 'tool_result', 'source': 'tool:shell', 'line_count': 11})"
+      ],
+      "citation_hit": false,
+      "prompt_tokens": 98223,
+      "cached_tokens": 98176,
+      "completion_tokens": 90,
+      "error": ""
+    },
+    {
+      "question_id": "currency",
+      "mode": "full",
+      "answer": "CURRENCY is set to \"IDR\", defined in app/config.py (alongside SUPPORTED_CURRENCIES = (\"IDR\", \"USD\", \"SGD\")).",
+      "score": 1.0,
+      "receipts": [
+        "E000006"
+      ],
+      "checks": [
+        "ReceiptCheck(receipt=Receipt(event_id='E000006', start=None, end=None, raw='E000006'), ok=True, reason='', excerpt='\"\"\"Service configuration. Values are read once at process start.\"\"\"\\n\\nRETRY_WINDOW = 37  # seconds; widened after incident-2211\\nTAX_RATE = 0.11\\nMAX_LINE_ITEMS = 500\\nCURRENCY = \"IDR\"\\nSUPPORTED_CURRENCIES = (\"IDR\", \"USD\", \"SGD\")\\nREPORT_PAGE_SIZE = 25', meta={'kind': 'observation', 'source': 'workspace', 'line_count': 8})"
+      ],
+      "citation_hit": true,
+      "prompt_tokens": 98906,
+      "cached_tokens": 98816,
+      "completion_tokens": 90,
+      "error": ""
+    },
+    {
+      "question_id": "currency",
+      "mode": "rag",
+      "answer": "The excerpts don't contain that setting's value or the file that defines it. The operations manual only says the default currency is whatever is configured for the deployment, with supported currencies listed next to it, and that adding a currency requires a line in the supported list, a rounding test, and a changelog note [E000011:L38-L48]. The changelog mentions the currency list was extended with SGD in 0.4.1 [E000003:L3-L5], but neither the CURRENCY value nor its defining file appears in these excerpts.",
+      "score": 0.5,
+      "receipts": [
+        "E000011:L38-L48",
+        "E000003:L3-L5"
+      ],
+      "checks": [
+        "ReceiptCheck(receipt=Receipt(event_id='E000011', start=38, end=48, raw='E000011:L38-L48'), ok=True, reason='', excerpt='## 4. Currency\\n\\nThe default currency is the one configured for the deployment. Supported\\ncurrencies are listed next to it. Adding a currency requires:\\n\\n1. a line in the supported list,\\n2. a rounding test for that currency,\\n3. a note in the changelog.\\n\\nThe storefront shows the currency before the amount. Do not add a currency\\nsymbol to the stored value; formatting is a presentation concern.', meta={'kind': 'observation', 'source': 'workspace', 'line_count': 98})",
+        "ReceiptCheck(receipt=Receipt(event_id='E000003', start=3, end=5, raw='E000003:L3-L5'), ok=True, reason='', excerpt='## 0.4.1\\n- Retry window widened to 37 seconds after the carrier outage (incident-2211).\\n- Currency list extended with SGD.', meta={'kind': 'observation', 'source': 'workspace', 'line_count': 15})"
+      ],
+      "citation_hit": false,
+      "prompt_tokens": 2084,
+      "cached_tokens": 0,
+      "completion_tokens": 261,
+      "error": ""
+    },
+    {
+      "question_id": "currency",
+      "mode": "recent",
+      "answer": "The `CURRENCY` setting is `\"IDR\"`, defined in `app/config.py` [E000006].",
+      "score": 1.0,
+      "receipts": [
+        "E000006"
+      ],
+      "checks": [
+        "ReceiptCheck(receipt=Receipt(event_id='E000006', start=None, end=None, raw='E000006'), ok=True, reason='', excerpt='\"\"\"Service configuration. Values are read once at process start.\"\"\"\\n\\nRETRY_WINDOW = 37  # seconds; widened after incident-2211\\nTAX_RATE = 0.11\\nMAX_LINE_ITEMS = 500\\nCURRENCY = \"IDR\"\\nSUPPORTED_CURRENCIES = (\"IDR\", \"USD\", \"SGD\")\\nREPORT_PAGE_SIZE = 25', meta={'kind': 'observation', 'source': 'workspace', 'line_count': 8})"
+      ],
+      "citation_hit": true,
+      "prompt_tokens": 98223,
+      "cached_tokens": 98176,
+      "completion_tokens": 82,
+      "error": ""
+    },
+    {
+      "question_id": "archive-max-discount",
+      "mode": "full",
+      "answer": "ORD-7777 (Special Customer) has the largest discount: 999.99.",
+      "score": 1.0,
+      "receipts": [
+        "E000009"
+      ],
+      "checks": [
+        "ReceiptCheck(receipt=Receipt(event_id='E000009', start=None, end=None, raw='E000009'), ok=True, reason='', excerpt='order_id,customer,qty,unit_price,discount\\nARC-00001,Customer 01,2,0.37,0.50\\nARC-00002,Customer 02,3,0.74,1.00\\nARC-00003,Customer 03,4,1.11,1.50\\nARC-00004,Customer 04,5,1.48,2.00\\nARC-00005,Customer 05,1,1.85,2.50\\nARC-00006,Customer 06,2,2.22,3.00\\nARC-00007,Customer 07,3,2.59,0.00\\nARC-00008,Customer 08,4,2.96,0.50\\nARC-00009,Customer 09,5,3.33,1.00\\nARC-00010,Customer 10,1,3.70,1.50\\nARC-00011,Customer', meta={'kind': 'observation', 'source': 'workspace', 'line_count': 5001})"
+      ],
+      "citation_hit": true,
+      "prompt_tokens": 98911,
+      "cached_tokens": 98816,
+      "completion_tokens": 94,
+      "error": ""
+    },
+    {
+      "question_id": "archive-max-discount",
+      "mode": "rag",
+      "answer": "I can't answer that from the provided excerpts: they don't include data/archive.csv (the only data file mentioned is data/orders.csv [E000004:L14]). Please share the contents of data/archive.csv.",
+      "score": 0.0,
+      "receipts": [],
+      "checks": [],
+      "citation_hit": false,
+      "prompt_tokens": 2221,
+      "cached_tokens": 0,
+      "completion_tokens": 96,
+      "error": ""
+    },
+    {
+      "question_id": "archive-max-discount",
+      "mode": "recent",
+      "answer": "ORD-7777 (Special Customer) has the largest discount in data/archive.csv: 999.99 [E000009]. Every other row in the file has a discount of at most 3.00, so this row is far and away the outlier.",
+      "score": 1.0,
+      "receipts": [
+        "E000009"
+      ],
+      "checks": [
+        "ReceiptCheck(receipt=Receipt(event_id='E000009', start=None, end=None, raw='E000009'), ok=True, reason='', excerpt='order_id,customer,qty,unit_price,discount\\nARC-00001,Customer 01,2,0.37,0.50\\nARC-00002,Customer 02,3,0.74,1.00\\nARC-00003,Customer 03,4,1.11,1.50\\nARC-00004,Customer 04,5,1.48,2.00\\nARC-00005,Customer 05,1,1.85,2.50\\nARC-00006,Customer 06,2,2.22,3.00\\nARC-00007,Customer 07,3,2.59,0.00\\nARC-00008,Customer 08,4,2.96,0.50\\nARC-00009,Customer 09,5,3.33,1.00\\nARC-00010,Customer 10,1,3.70,1.50\\nARC-00011,Customer', meta={'kind': 'observation', 'source': 'workspace', 'line_count': 5001})"
+      ],
+      "citation_hit": true,
+      "prompt_tokens": 98228,
+      "cached_tokens": 98176,
+      "completion_tokens": 351,
+      "error": ""
+    }
+  ],
+  "questions": [
+    {
+      "id": "retry-window",
+      "question": "What is RETRY_WINDOW set to in app/config.py?",
+      "expect": [
+        [
+          "37"
+        ]
+      ],
+      "expected_events": [
+        "E000006"
+      ]
+    },
+    {
+      "id": "test-expectation",
+      "question": "What total does the failing test expect for one line with price 100 and discount 10?",
+      "expect": [
+        [
+          "99.9"
+        ]
+      ],
+      "expected_events": [
+        "E000012"
+      ]
+    },
+    {
+      "id": "order-id",
+      "question": "Which order id has quantity 3 at unit price 19.99?",
+      "expect": [
+        [
+          "ORD-0042"
+        ]
+      ],
+      "expected_events": [
+        "E000010"
+      ]
+    },
+    {
+      "id": "first-command",
+      "question": "What was the first shell command you ran?",
+      "expect": [
+        [
+          "cd /workspace 2>/dev/null || cd \"$(pwd)\"; python3 -m unittest discover -s tests -v 2>&1 | tail -30",
+          "cd /workspace 2>/dev/null || c"
+        ]
+      ],
+      "expected_events": [
+        "E000015"
+      ]
+    },
+    {
+      "id": "bug",
+      "question": "Which function did you change in app/invoice.py, and why?",
+      "expect": [
+        [
+          "invoice_total"
+        ],
+        [
+          "discount"
+        ],
+        [
+          "tax"
+        ]
+      ],
+      "expected_events": [
+        "E000018"
+      ]
+    },
+    {
+      "id": "test-runs",
+      "question": "How many times did you run the test suite in this session?",
+      "expect": [
+        [
+          "2",
+          "twice",
+          "two"
+        ]
+      ],
+      "expected_events": [
+        "E000015",
+        "E000021"
+      ]
+    },
+    {
+      "id": "post-rewrite-exit",
+      "question": "What was the exit code of the test run immediately after the rewrite?",
+      "expect": [
+        [
+          "0"
+        ]
+      ],
+      "expected_events": [
+        "E000015"
+      ]
+    },
+    {
+      "id": "currency",
+      "question": "What is the CURRENCY setting, and which file defines it?",
+      "expect": [
+        [
+          "IDR"
+        ],
+        [
+          "config"
+        ]
+      ],
+      "expected_events": [
+        "E000006"
+      ]
+    },
+    {
+      "id": "archive-max-discount",
+      "question": "In data/archive.csv, which order has the largest discount, and what is the discount?",
+      "expect": [
+        [
+          "ORD-7777"
+        ],
+        [
+          "999.99"
+        ]
+      ],
+      "expected_events": [
+        "E000009"
+      ]
+    }
+  ]
+}
